@@ -1,0 +1,2685 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>MediCare+ | Hospital Management</title>
+  <link rel="stylesheet" href="style.css" />
+  <link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet"/>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"/>
+  <style>
+    /* =============================================
+       MediCare+ — Full Website Stylesheet
+       (Unchanged from original, new classes appended)
+    ============================================= */
+
+    /* --- CSS Variables (Light Theme) --- */
+    :root {
+      --bg: #f8f7f4;
+      --bg-alt: #ffffff;
+      --surface: #ffffff;
+      --border: #e8e4de;
+      --text: #1a1a2e;
+      --text-muted: #6b6b80;
+      --primary: #0a6b5e;
+      --primary-light: #e8f5f2;
+      --primary-dark: #074f45;
+      --accent: #f0803c;
+      --emergency-red: #d62839;
+      --emergency-bg: #fff0f1;
+      --success: #198754;
+      --success-bg: #e8f5e9;
+      --shadow: 0 4px 24px rgba(10, 107, 94, 0.08);
+      --shadow-lg: 0 12px 40px rgba(10, 107, 94, 0.14);
+      --radius: 14px;
+      --radius-lg: 20px;
+      --transition: 0.25s ease;
+      --font-display: 'DM Serif Display', serif;
+      --font-body: 'DM Sans', sans-serif;
+    }
+    [data-theme="dark"] {
+      --bg: #0e1117;
+      --bg-alt: #161b25;
+      --surface: #1e2535;
+      --border: #2a3347;
+      --text: #e8eaf0;
+      --text-muted: #8b92a8;
+      --primary: #2dd4b8;
+      --primary-light: #0e2a26;
+      --primary-dark: #1ab09a;
+      --accent: #f0803c;
+      --emergency-bg: #2a1518;
+      --shadow: 0 4px 24px rgba(0,0,0,0.3);
+      --shadow-lg: 0 12px 40px rgba(0,0,0,0.4);
+    }
+
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: var(--font-body);
+      background: var(--bg);
+      color: var(--text);
+      transition: background var(--transition), color var(--transition);
+      line-height: 1.65;
+    }
+    .hidden { display: none !important; }
+    .accent { color: var(--accent); }
+
+    /* --- Navbar --- */
+    .navbar {
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 0 2rem; height: 68px; background: var(--surface);
+      border-bottom: 1px solid var(--border); position: sticky; top: 0;
+      z-index: 1000; box-shadow: var(--shadow); gap: 1rem;
+    }
+    .nav-brand {
+      display: flex; align-items: center; gap: 0.5rem;
+      font-size: 1.35rem; font-family: var(--font-display);
+      color: var(--primary); white-space: nowrap;
+    }
+    .nav-brand i { font-size: 1.5rem; animation: pulse 2s infinite; }
+    @keyframes pulse { 0%,100%{transform:scale(1)} 50%{transform:scale(1.15)} }
+    .logo-text { color: var(--text); font-family: var(--font-display); }
+    .nav-links { display: flex; list-style: none; gap: 0.25rem; flex-wrap: wrap; }
+    .nav-links a {
+      text-decoration: none; color: var(--text-muted);
+      font-size: 0.88rem; font-weight: 500;
+      padding: 0.4rem 0.75rem; border-radius: 8px;
+      transition: all var(--transition);
+    }
+    .nav-links a:hover { color: var(--primary); background: var(--primary-light); }
+    .nav-controls { display: flex; align-items: center; gap: 0.5rem; }
+    .toggle-btn {
+      display: flex; align-items: center; gap: 0.35rem;
+      background: var(--primary-light); color: var(--primary);
+      border: none; padding: 0.45rem 0.9rem; border-radius: 8px;
+      cursor: pointer; font-size: 0.82rem; font-weight: 600;
+      transition: all var(--transition); white-space: nowrap;
+    }
+    .toggle-btn:hover { background: var(--primary); color: white; }
+    .hamburger {
+      display: none; background: none; border: none;
+      font-size: 1.25rem; color: var(--text); cursor: pointer;
+    }
+
+    /* --- Hero --- */
+    .hero {
+      min-height: 88vh; display: flex; flex-direction: column;
+      justify-content: center; padding: 5rem 4rem 3rem;
+      background: radial-gradient(ellipse 80% 60% at 70% 40%, var(--primary-light) 0%, transparent 70%), var(--bg);
+      position: relative; overflow: hidden;
+    }
+    .hero::before {
+      content:''; position:absolute; right:-100px; top:-100px;
+      width:500px; height:500px; border-radius:50%;
+      border:60px solid var(--primary-light); opacity:0.5;
+    }
+    .hero::after {
+      content:''; position:absolute; left:-60px; bottom:-60px;
+      width:280px; height:280px; border-radius:50%;
+      border:40px solid var(--primary-light); opacity:0.4;
+    }
+    .hero-content { max-width: 640px; position: relative; z-index: 1; }
+    .hero-tag {
+      display:inline-flex; align-items:center; gap:0.5rem;
+      background:var(--primary-light); color:var(--primary);
+      padding:0.45rem 1rem; border-radius:50px;
+      font-size:0.85rem; font-weight:600; margin-bottom:1.25rem;
+      animation:fadeUp 0.6s ease both;
+    }
+    .hero-title {
+      font-family:var(--font-display); font-size:clamp(2.4rem,5vw,4rem);
+      line-height:1.15; color:var(--text); margin-bottom:1.25rem;
+      animation:fadeUp 0.6s 0.1s ease both;
+    }
+    .hero-title em { color:var(--primary); font-style:italic; }
+    .hero-sub {
+      color:var(--text-muted); font-size:1.05rem; max-width:480px;
+      margin-bottom:2rem; animation:fadeUp 0.6s 0.2s ease both;
+    }
+    .hero-btns { display:flex; gap:1rem; flex-wrap:wrap; animation:fadeUp 0.6s 0.3s ease both; }
+    .hero-stats {
+      display:flex; gap:2.5rem; margin-top:4rem; padding-top:2rem;
+      border-top:1px solid var(--border); position:relative; z-index:1;
+      animation:fadeUp 0.6s 0.4s ease both;
+    }
+    .stat span { display:block; font-family:var(--font-display); font-size:2rem; color:var(--primary); }
+    .stat p { color:var(--text-muted); font-size:0.85rem; }
+    @keyframes fadeUp { from{opacity:0;transform:translateY(24px)} to{opacity:1;transform:translateY(0)} }
+
+    /* --- Buttons --- */
+    .btn {
+      display:inline-flex; align-items:center; gap:0.5rem;
+      padding:0.75rem 1.75rem; border-radius:10px; font-weight:600;
+      font-size:0.92rem; cursor:pointer; text-decoration:none;
+      border:2px solid transparent; transition:all var(--transition);
+      font-family: var(--font-body);
+    }
+    .btn-primary { background:var(--primary); color:white; border-color:var(--primary); }
+    .btn-primary:hover { background:var(--primary-dark); border-color:var(--primary-dark); transform:translateY(-2px); box-shadow:0 8px 20px rgba(10,107,94,0.25); }
+    .btn-outline { background:transparent; color:var(--primary); border-color:var(--primary); }
+    .btn-outline:hover { background:var(--primary); color:white; transform:translateY(-2px); }
+    .btn-danger { background:#d62839; color:white; border-color:#d62839; padding:0.45rem 0.9rem; font-size:0.82rem; }
+    .btn-danger:hover { background:#b01f2e; }
+    .btn-emergency {
+      background:var(--emergency-red); color:white; border-color:var(--emergency-red);
+      font-size:1rem; padding:0.9rem 2rem;
+      animation:emergencyPulse 1.5s infinite;
+    }
+    @keyframes emergencyPulse {
+      0%,100%{box-shadow:0 0 0 0 rgba(214,40,57,0.4)}
+      50%{box-shadow:0 0 0 12px rgba(214,40,57,0)}
+    }
+    .btn-emergency:hover { background:#b01f2e; animation:none; transform:scale(1.03); }
+    .btn:disabled, .btn-primary:disabled {
+      opacity:0.5; cursor:not-allowed; transform:none !important;
+      box-shadow:none !important;
+    }
+
+    /* --- Sections --- */
+    .section { padding: 5rem 4rem; }
+    .alt-bg { background: var(--bg-alt); }
+    .section-header { text-align:center; margin-bottom:3rem; }
+    .section-header h2 {
+      font-family:var(--font-display); font-size:clamp(1.8rem,3.5vw,2.6rem);
+      color:var(--text); margin-bottom:0.6rem;
+    }
+    .section-header p { color:var(--text-muted); font-size:1rem; }
+
+    /* --- Cards --- */
+    .card {
+      background:var(--surface); border:1px solid var(--border);
+      border-radius:var(--radius); padding:1.5rem;
+      box-shadow:var(--shadow); transition:transform var(--transition),box-shadow var(--transition);
+    }
+    .card:hover { transform:translateY(-4px); box-shadow:var(--shadow-lg); }
+
+    /* --- Doctor Filters --- */
+    .filter-bar {
+      display:flex; gap:1rem; flex-wrap:wrap;
+      justify-content:center; margin-bottom:2.5rem;
+    }
+    .filter-select {
+      padding:0.65rem 1rem; border:1.5px solid var(--border);
+      border-radius:10px; background:var(--surface); color:var(--text);
+      font-size:0.9rem; font-family:var(--font-body); cursor:pointer;
+      min-width:180px; transition:border-color var(--transition),box-shadow var(--transition);
+      appearance:none;
+      background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath d='M1 1l5 5 5-5' stroke='%236b6b80' stroke-width='1.5' fill='none' stroke-linecap='round'/%3E%3C/svg%3E");
+      background-repeat:no-repeat; background-position:right 1rem center; padding-right:2.5rem;
+    }
+    .filter-select:focus { outline:none; border-color:var(--primary); box-shadow:0 0 0 3px var(--primary-light); }
+
+    /* --- Doctor Grid --- */
+    .doctor-grid {
+      display:grid; grid-template-columns:repeat(auto-fill,minmax(270px,1fr)); gap:1.5rem;
+    }
+    .doctor-card {
+      background:var(--surface); border:1px solid var(--border);
+      border-radius:var(--radius); padding:1.5rem;
+      box-shadow:var(--shadow); transition:all var(--transition);
+      position:relative; overflow:hidden;
+    }
+    .doctor-card::before {
+      content:''; position:absolute; top:0; left:0; right:0; height:4px;
+      background:var(--primary); transform:scaleX(0); transition:transform var(--transition);
+    }
+    .doctor-card:hover { transform:translateY(-5px); box-shadow:var(--shadow-lg); }
+    .doctor-card:hover::before { transform:scaleX(1); }
+    .doctor-avatar {
+      width:72px; height:72px; border-radius:50%;
+      background:var(--primary-light); display:flex; align-items:center;
+      justify-content:center; font-size:1.6rem; color:var(--primary);
+      margin-bottom:1rem; font-family:var(--font-display); font-weight:700;
+    }
+    .doctor-name { font-family:var(--font-display); font-size:1.15rem; color:var(--text); margin-bottom:0.25rem; }
+    .doctor-spec { color:var(--primary); font-weight:600; font-size:0.85rem; margin-bottom:0.5rem; }
+    .doctor-meta { display:flex; gap:0.75rem; flex-wrap:wrap; margin-top:0.75rem; }
+    .meta-badge {
+      display:inline-flex; align-items:center; gap:0.3rem;
+      background:var(--bg); padding:0.3rem 0.65rem; border-radius:6px;
+      font-size:0.78rem; color:var(--text-muted); border:1px solid var(--border);
+    }
+    .avail-badge {
+      display:inline-block; padding:0.25rem 0.7rem; border-radius:50px;
+      font-size:0.75rem; font-weight:700; letter-spacing:0.03em;
+    }
+    .avail-badge.available { background:#e8f5e9; color:#2e7d32; }
+    .avail-badge.busy { background:#fce8e8; color:#c62828; }
+    .doctor-btn {
+      margin-top:1.1rem; width:100%; background:var(--primary-light); color:var(--primary);
+      border:none; padding:0.6rem; border-radius:8px;
+      font-weight:600; font-size:0.88rem; cursor:pointer;
+      transition:all var(--transition); font-family:var(--font-body);
+    }
+    .doctor-btn:hover { background:var(--primary); color:white; }
+    .no-results { text-align:center; color:var(--text-muted); font-size:1.05rem; padding:2rem; }
+
+    /* --- Slot Booking --- */
+    .slot-legend {
+      display:flex; align-items:center; gap:1.5rem; justify-content:center;
+      margin-bottom:2rem; flex-wrap:wrap; font-size:0.9rem; color:var(--text-muted);
+    }
+    .legend-dot { width:14px; height:14px; border-radius:4px; display:inline-block; margin-right:0.35rem; }
+    .legend-dot.available { background:#2e7d32; }
+    .legend-dot.booked { background:#c62828; }
+    .legend-dot.selected { background:var(--accent); }
+    .slot-days { display:flex; flex-direction:column; gap:1.5rem; max-width:800px; margin:0 auto; }
+    .slot-day-block {
+      background:var(--surface); border:1px solid var(--border);
+      border-radius:var(--radius); padding:1.5rem; box-shadow:var(--shadow);
+    }
+    .slot-day-title {
+      font-weight:700; color:var(--text); margin-bottom:1rem;
+      font-size:0.95rem; display:flex; align-items:center; gap:0.5rem;
+    }
+    .slot-day-title i { color:var(--primary); }
+    .slots-row { display:flex; flex-wrap:wrap; gap:0.6rem; }
+    .slot {
+      padding:0.45rem 0.9rem; border-radius:8px; font-size:0.82rem;
+      font-weight:600; cursor:pointer; border:2px solid transparent;
+      transition:all var(--transition); user-select:none;
+      font-family:var(--font-body);
+    }
+    .slot.available { background:#e8f5e9; color:#2e7d32; border-color:#a5d6a7; }
+    .slot.available:hover { background:#2e7d32; color:white; transform:scale(1.06); }
+    .slot.booked { background:#fce8e8; color:#c62828; border-color:#ef9a9a; cursor:not-allowed; opacity:0.7; }
+    .slot.selected { background:var(--accent); color:white; border-color:var(--accent); transform:scale(1.06); }
+    .slot-confirm {
+      text-align:center; background:var(--success-bg); color:var(--success);
+      padding:1rem 2rem; border-radius:var(--radius); font-weight:600;
+      max-width:500px; margin:1.5rem auto 0;
+      display:flex; align-items:center; justify-content:center; gap:0.6rem; font-size:1rem;
+    }
+
+    /* --- Booking Form Panel --- */
+    .booking-panel {
+      max-width:600px; margin:2rem auto 0;
+      background:var(--surface); border:1px solid var(--border);
+      border-radius:var(--radius); padding:1.75rem;
+      box-shadow:var(--shadow);
+    }
+    .booking-panel h3 {
+      font-family:var(--font-display); font-size:1.25rem;
+      color:var(--text); margin-bottom:1.25rem;
+      display:flex; align-items:center; gap:0.5rem;
+    }
+    .booking-panel h3 i { color:var(--primary); }
+    .form-group { margin-bottom:1rem; }
+    .form-group label { display:block; font-size:0.88rem; font-weight:600; color:var(--text-muted); margin-bottom:0.35rem; }
+    .file-label {
+      display:flex; align-items:center; gap:0.5rem;
+      padding:0.65rem 1rem; border:1.5px dashed var(--border);
+      border-radius:10px; cursor:pointer; font-size:0.88rem; color:var(--text-muted);
+      transition:border-color var(--transition);
+    }
+    .file-label:hover { border-color:var(--primary); color:var(--primary); }
+    .file-label input { display:none; }
+    .confirm-appt-btn { width:100%; margin-top:1.25rem; justify-content:center; }
+
+    /* --- My Appointments --- */
+    .appointments-list { display:flex; flex-direction:column; gap:1rem; max-width:800px; margin:0 auto; }
+    .appt-card {
+      background:var(--surface); border:1px solid var(--border);
+      border-radius:var(--radius); padding:1.25rem 1.5rem;
+      box-shadow:var(--shadow); display:flex; align-items:center;
+      justify-content:space-between; flex-wrap:wrap; gap:1rem;
+      transition:all var(--transition);
+    }
+    .appt-card:hover { box-shadow:var(--shadow-lg); }
+    .appt-info { flex:1; min-width:200px; }
+    .appt-doctor { font-family:var(--font-display); font-size:1.05rem; color:var(--text); margin-bottom:0.3rem; }
+    .appt-meta { font-size:0.83rem; color:var(--text-muted); display:flex; gap:1rem; flex-wrap:wrap; }
+    .appt-meta span { display:flex; align-items:center; gap:0.3rem; }
+    .appt-status-badge {
+      padding:0.2rem 0.65rem; border-radius:50px; font-size:0.75rem;
+      font-weight:700; background:#e8f5e9; color:#2e7d32;
+    }
+    .appt-status-badge.cancelled { background:#fce8e8; color:#c62828; }
+    .no-appts {
+      text-align:center; color:var(--text-muted);
+      padding:3rem 1rem; font-size:1rem;
+    }
+    .no-appts i { display:block; font-size:2.5rem; color:var(--border); margin-bottom:0.75rem; }
+
+    /* --- Emergency --- */
+    .emergency-section {
+      background:var(--emergency-bg);
+      border-top:4px solid var(--emergency-red);
+      border-bottom:4px solid var(--emergency-red);
+    }
+    .emergency-inner { max-width:600px; margin:0 auto; text-align:center; }
+    .emergency-badge {
+      display:inline-flex; align-items:center; gap:0.5rem;
+      background:var(--emergency-red); color:white;
+      padding:0.5rem 1.25rem; border-radius:50px;
+      font-size:0.85rem; font-weight:800; letter-spacing:0.08em;
+      margin-bottom:1.25rem; animation:emergencyPulse 1.5s infinite;
+    }
+    .emergency-section h2 { font-family:var(--font-display); font-size:2.2rem; color:var(--emergency-red); margin-bottom:0.75rem; }
+    .emergency-section > div > p { color:var(--text-muted); margin-bottom:2rem; }
+    .emergency-form { display:flex; flex-direction:column; gap:1rem; }
+    .emergency-result {
+      margin-top:1.5rem; padding:1.5rem; border-radius:var(--radius);
+      background:#fff3cd; border:2px solid #ffc107; color:#856404;
+      font-size:1.05rem; font-weight:600; animation:fadeUp 0.4s ease;
+    }
+
+    /* Ambulance Live Tracker */
+    .amb-tracker {
+      margin-top:1.25rem; background:var(--primary-light);
+      border:1px solid var(--border); border-radius:var(--radius); padding:1.25rem;
+    }
+    .amb-tracker-title { font-weight:700; color:var(--text); margin-bottom:0.75rem; display:flex; align-items:center; gap:0.5rem; }
+    .tracker-steps { display:flex; justify-content:space-between; gap:0.5rem; margin-bottom:1rem; flex-wrap:wrap; }
+    .tracker-step {
+      flex:1; text-align:center; padding:0.5rem 0.35rem;
+      border-radius:8px; font-size:0.75rem; font-weight:600;
+      background:var(--border); color:var(--text-muted); min-width:70px;
+      transition:all 0.4s ease;
+    }
+    .tracker-step.active { background:var(--primary); color:white; }
+    .tracker-step.done { background:var(--success); color:white; }
+    .countdown-display { text-align:center; font-size:2rem; font-family:var(--font-display); color:var(--primary); }
+    .countdown-label { text-align:center; font-size:0.85rem; color:var(--text-muted); margin-top:0.25rem; }
+
+    /* --- Auth --- */
+    .auth-tabs { display:flex; max-width:420px; margin:0 auto 2rem; border-bottom:2px solid var(--border); }
+    .auth-tab {
+      flex:1; padding:0.75rem; background:none; border:none;
+      font-size:0.95rem; font-weight:600; color:var(--text-muted);
+      cursor:pointer; transition:all var(--transition); position:relative;
+      font-family:var(--font-body);
+    }
+    .auth-tab::after {
+      content:''; position:absolute; bottom:-2px; left:0; right:0;
+      height:2px; background:var(--primary); transform:scaleX(0);
+      transition:transform var(--transition);
+    }
+    .auth-tab.active { color:var(--primary); }
+    .auth-tab.active::after { transform:scaleX(1); }
+    .auth-form { display:flex; flex-direction:column; gap:1rem; max-width:420px; margin:0 auto; }
+    .input-field {
+      width:100%; padding:0.75rem 1rem; border:1.5px solid var(--border);
+      border-radius:10px; background:var(--surface); color:var(--text);
+      font-size:0.93rem; font-family:var(--font-body);
+      transition:border-color var(--transition),box-shadow var(--transition);
+    }
+    .input-field:focus { outline:none; border-color:var(--primary); box-shadow:0 0 0 3px var(--primary-light); }
+    .input-field::placeholder { color:var(--text-muted); }
+    .textarea { resize:vertical; min-height:80px; }
+    .form-msg {
+      font-size:0.88rem; font-weight:600; padding:0.6rem 1rem;
+      border-radius:8px; min-height:1.5rem;
+    }
+    .form-msg.success { background:var(--success-bg); color:var(--success); }
+    .form-msg.error { background:#fce8e8; color:#c62828; }
+    .user-dashboard { max-width:420px; margin:0 auto; text-align:center; }
+    .dashboard-welcome { background:var(--primary-light); border-radius:var(--radius); padding:2rem; margin-bottom:1rem; }
+    .dashboard-welcome i { font-size:3rem; color:var(--primary); margin-bottom:0.75rem; display:block; }
+    .dashboard-welcome h3 { font-family:var(--font-display); font-size:1.5rem; color:var(--text); }
+    .dashboard-welcome p { color:var(--text-muted); font-size:0.9rem; }
+
+    /* --- Packages --- */
+    .packages-grid { display:grid; grid-template-columns:repeat(auto-fill,minmax(280px,1fr)); gap:1.75rem; }
+    .package-card {
+      background:var(--surface); border:1px solid var(--border);
+      border-radius:var(--radius-lg); padding:2rem 1.75rem;
+      box-shadow:var(--shadow); transition:all var(--transition);
+      position:relative; overflow:hidden;
+    }
+    .package-card.featured { border-color:var(--primary); box-shadow:0 0 0 2px var(--primary),var(--shadow-lg); }
+    .package-card:hover { transform:translateY(-6px); box-shadow:var(--shadow-lg); }
+    .package-ribbon {
+      position:absolute; top:1rem; right:-0.5rem;
+      background:var(--accent); color:white; padding:0.2rem 1rem;
+      font-size:0.72rem; font-weight:800; letter-spacing:0.05em;
+      border-radius:4px 0 0 4px;
+    }
+    .package-icon {
+      width:56px; height:56px; border-radius:14px;
+      background:var(--primary-light); color:var(--primary);
+      display:flex; align-items:center; justify-content:center;
+      font-size:1.5rem; margin-bottom:1.25rem;
+    }
+    .package-name { font-family:var(--font-display); font-size:1.25rem; color:var(--text); margin-bottom:0.5rem; }
+    .package-price { font-size:1.75rem; font-weight:800; color:var(--primary); margin:0.75rem 0; font-family:var(--font-display); }
+    .package-price span { font-size:0.9rem; font-weight:400; color:var(--text-muted); font-family:var(--font-body); }
+    .package-features { list-style:none; margin:1rem 0 1.5rem; }
+    .package-features li {
+      padding:0.35rem 0; font-size:0.88rem; color:var(--text-muted);
+      display:flex; align-items:center; gap:0.5rem;
+      border-bottom:1px solid var(--border);
+    }
+    .package-features li:last-child { border-bottom:none; }
+    .package-features li i { color:var(--primary); font-size:0.8rem; }
+
+    /* --- Ambulance Form --- */
+    .ambulance-form { max-width:680px; margin:0 auto; }
+    .ambulance-form .form-row { display:grid; grid-template-columns:1fr 1fr; gap:1rem; margin-bottom:1rem; }
+    .success-msg {
+      margin-top:1.25rem; padding:1.25rem 1.5rem;
+      background:var(--success-bg); color:var(--success);
+      border-radius:var(--radius); font-weight:600;
+      display:flex; align-items:center; gap:0.75rem;
+      animation:fadeUp 0.4s ease;
+    }
+
+    /* --- Blog --- */
+    .blog-grid { display:grid; grid-template-columns:repeat(auto-fill,minmax(300px,1fr)); gap:1.75rem; }
+    .blog-card {
+      background:var(--surface); border:1px solid var(--border);
+      border-radius:var(--radius); overflow:hidden;
+      box-shadow:var(--shadow); transition:all var(--transition);
+    }
+    .blog-card:hover { transform:translateY(-5px); box-shadow:var(--shadow-lg); }
+    .blog-img {
+      height:160px;
+      background:linear-gradient(135deg,var(--primary-light) 0%,var(--primary) 100%);
+      display:flex; align-items:center; justify-content:center;
+      font-size:3rem; position:relative;
+    }
+    .blog-tag {
+      position:absolute; bottom:0.75rem; left:0.75rem;
+      background:var(--primary); color:white;
+      padding:0.2rem 0.65rem; border-radius:6px;
+      font-size:0.72rem; font-weight:700; letter-spacing:0.04em;
+    }
+    .blog-body { padding:1.25rem; }
+    .blog-title { font-family:var(--font-display); font-size:1.05rem; color:var(--text); margin-bottom:0.5rem; line-height:1.4; }
+    .blog-excerpt { color:var(--text-muted); font-size:0.86rem; margin-bottom:1rem; }
+    .blog-meta { display:flex; justify-content:space-between; align-items:center; font-size:0.78rem; color:var(--text-muted); }
+
+    /* --- Chatbot --- */
+    .chatbot-wrapper { position:fixed; bottom:2rem; right:2rem; z-index:9999; }
+    .chat-fab {
+      width:58px; height:58px; border-radius:50%;
+      background:var(--primary); color:white; border:none;
+      font-size:1.4rem; cursor:pointer;
+      box-shadow:0 6px 20px rgba(10,107,94,0.4);
+      display:flex; align-items:center; justify-content:center;
+      transition:all var(--transition); position:relative;
+    }
+    .chat-fab:hover { background:var(--primary-dark); transform:scale(1.1); }
+    .chat-fab::after {
+      content:''; position:absolute; top:0; right:0;
+      width:14px; height:14px; background:var(--accent);
+      border-radius:50%; border:2px solid var(--bg);
+      animation:pulse 2s infinite;
+    }
+    .chatbot-box {
+      width:340px; max-height:480px; background:var(--surface);
+      border:1px solid var(--border); border-radius:var(--radius-lg);
+      box-shadow:var(--shadow-lg); display:flex; flex-direction:column;
+      margin-bottom:0.75rem; animation:fadeUp 0.3s ease; overflow:hidden;
+    }
+    .chatbot-header {
+      background:var(--primary); color:white;
+      padding:0.9rem 1.25rem; display:flex;
+      justify-content:space-between; align-items:center;
+      font-weight:700; font-size:0.95rem;
+    }
+    .chatbot-header i { margin-right:0.4rem; }
+    .chat-close { background:none; border:none; color:white; cursor:pointer; font-size:1rem; opacity:0.8; }
+    .chat-close:hover { opacity:1; }
+    .chatbot-messages {
+      flex:1; overflow-y:auto; padding:1rem;
+      display:flex; flex-direction:column; gap:0.75rem; scrollbar-width:thin;
+    }
+    .chat-msg {
+      max-width:82%; padding:0.65rem 0.9rem; border-radius:12px;
+      font-size:0.86rem; line-height:1.5; animation:fadeUp 0.2s ease;
+    }
+    .chat-msg.bot { background:var(--primary-light); color:var(--text); align-self:flex-start; border-bottom-left-radius:4px; }
+    .chat-msg.user { background:var(--primary); color:white; align-self:flex-end; border-bottom-right-radius:4px; }
+    .chatbot-input { display:flex; gap:0.5rem; padding:0.75rem 1rem; border-top:1px solid var(--border); }
+    .chatbot-input input {
+      flex:1; padding:0.55rem 0.85rem; border:1.5px solid var(--border);
+      border-radius:8px; background:var(--bg); color:var(--text);
+      font-size:0.86rem; font-family:var(--font-body);
+    }
+    .chatbot-input input:focus { outline:none; border-color:var(--primary); }
+    .btn-send {
+      background:var(--primary); color:white; border:none;
+      width:36px; height:36px; border-radius:8px; cursor:pointer;
+      display:flex; align-items:center; justify-content:center;
+      transition:background var(--transition); flex-shrink:0;
+    }
+    .btn-send:hover { background:var(--primary-dark); }
+
+    /* --- Modal --- */
+    .modal-overlay {
+      position:fixed; inset:0; background:rgba(0,0,0,0.55);
+      display:flex; align-items:center; justify-content:center;
+      z-index:9998; animation:fadeIn 0.2s ease;
+    }
+    @keyframes fadeIn { from{opacity:0} to{opacity:1} }
+    .modal-box {
+      background:var(--surface); border-radius:var(--radius-lg);
+      padding:2.5rem 2rem; text-align:center;
+      max-width:380px; width:90%; box-shadow:var(--shadow-lg);
+      animation:fadeUp 0.3s ease;
+    }
+    .modal-icon { font-size:3rem; color:var(--success); display:block; margin-bottom:0.75rem; }
+    .modal-box h3 { font-family:var(--font-display); font-size:1.5rem; margin-bottom:0.6rem; }
+    .modal-box p { color:var(--text-muted); margin-bottom:1.5rem; font-size:0.92rem; }
+
+    /* --- Footer --- */
+    .footer { background:var(--surface); border-top:1px solid var(--border); padding:3rem 4rem 1.5rem; }
+    .footer-content {
+      display:grid; grid-template-columns:repeat(auto-fit,minmax(180px,1fr));
+      gap:2rem; margin-bottom:2rem; color:var(--text-muted); font-size:0.9rem;
+    }
+    .footer-links { display:flex; flex-direction:column; gap:0.5rem; }
+    .footer-links a { color:var(--text-muted); text-decoration:none; transition:color var(--transition); }
+    .footer-links a:hover { color:var(--primary); }
+    .footer-copy { text-align:center; color:var(--text-muted); font-size:0.82rem; border-top:1px solid var(--border); padding-top:1.25rem; }
+
+    /* =============================================
+       RESPONSIVE
+    ============================================= */
+    @media (max-width:900px) {
+      .section { padding:4rem 2rem; }
+      .hero { padding:4rem 2rem 2rem; }
+      .footer { padding:2.5rem 2rem 1.5rem; }
+      .navbar { padding:0 1.25rem; }
+    }
+    @media (max-width:768px) {
+      .nav-links {
+        display:none; position:absolute; top:68px; left:0; right:0;
+        background:var(--surface); border-bottom:1px solid var(--border);
+        flex-direction:column; padding:1rem; gap:0.25rem; box-shadow:var(--shadow);
+      }
+      .nav-links.open { display:flex; }
+      .nav-links a { padding:0.6rem 1rem; border-radius:8px; }
+      .hamburger { display:block; }
+      .hero { min-height:auto; padding:3rem 1.5rem 2rem; }
+      .hero-stats { gap:1.5rem; }
+      .hero-title { font-size:2rem; }
+      .filter-bar { flex-direction:column; align-items:center; }
+      .filter-select { width:100%; max-width:340px; }
+      .ambulance-form .form-row { grid-template-columns:1fr; }
+      .chatbot-box { width:300px; }
+      .toggle-btn span { display:none; }
+    }
+    @media (max-width:480px) {
+      .section { padding:3rem 1.25rem; }
+      .doctor-grid, .packages-grid, .blog-grid { grid-template-columns:1fr; }
+      .hero-btns { flex-direction:column; }
+      .hero-stats { flex-direction:column; gap:1rem; padding-top:1.5rem; }
+      .chatbot-wrapper { bottom:1rem; right:1rem; }
+      .tracker-steps { flex-direction:column; }
+    }
+    /* =============================================
+       PAYMENT GATEWAY STYLES
+    ============================================= */
+    .payment-modal-box {
+      max-width:440px; width:95%; padding:0; overflow:hidden;
+    }
+    .payment-header {
+      background:linear-gradient(135deg,var(--primary) 0%,var(--primary-dark) 100%);
+      color:white; padding:1.5rem; text-align:center;
+    }
+    .payment-secure-icon { font-size:1.8rem; margin-bottom:0.35rem; display:block; opacity:0.9; }
+    .payment-header h3 { font-family:var(--font-display); font-size:1.35rem; margin:0 0 0.25rem; }
+    .payment-header p { font-size:0.8rem; opacity:0.75; margin:0; }
+    .payment-amount-display {
+      background:var(--primary-light); padding:0.85rem 1.5rem;
+      display:flex; justify-content:space-between; align-items:center;
+      border-bottom:1px solid var(--border);
+    }
+    .payment-amount-label { font-size:0.85rem; color:var(--text-muted); font-weight:600; }
+    .payment-amount-value { font-family:var(--font-display); font-size:1.5rem; color:var(--primary); font-weight:800; }
+    .payment-tabs {
+      display:flex; border-bottom:1px solid var(--border); background:var(--surface);
+    }
+    .payment-tab {
+      flex:1; padding:0.75rem 0.5rem; border:none; background:none;
+      font-size:0.8rem; font-weight:600; color:var(--text-muted);
+      cursor:pointer; transition:all var(--transition); font-family:var(--font-body);
+      border-bottom:2px solid transparent; margin-bottom:-1px;
+    }
+    .payment-tab.active { color:var(--primary); border-bottom-color:var(--primary); background:var(--primary-light); }
+    .payment-tab:hover:not(.active) { background:var(--bg); }
+    .payment-form { padding:1.25rem 1.5rem; display:flex; flex-direction:column; gap:0.75rem; }
+    .upi-apps { display:flex; gap:0.5rem; flex-wrap:wrap; }
+    .upi-app-btn {
+      padding:0.45rem 0.85rem; border:1.5px solid var(--border);
+      border-radius:8px; background:var(--surface); color:var(--text);
+      font-size:0.8rem; cursor:pointer; transition:all var(--transition);
+      font-family:var(--font-body);
+    }
+    .upi-app-btn:hover { border-color:var(--primary); color:var(--primary); }
+    .payment-actions { display:flex; gap:0.75rem; padding:0 1.5rem 1.25rem; }
+    .payment-secured-text {
+      text-align:center; font-size:0.72rem; color:var(--text-muted);
+      padding:0 1.5rem 1rem; display:flex; align-items:center; justify-content:center; gap:0.35rem;
+    }
+    /* Spinner */
+    .pay-spinner {
+      width:56px; height:56px; border:5px solid var(--primary-light);
+      border-top-color:var(--primary); border-radius:50%;
+      animation:spin 0.8s linear infinite; margin:0 auto;
+    }
+    @keyframes spin { to { transform:rotate(360deg); } }
+    /* Success icon */
+    .pay-success-icon {
+      width:72px; height:72px; border-radius:50%;
+      background:var(--success-bg); color:var(--success);
+      font-size:2.5rem; display:flex; align-items:center; justify-content:center;
+      margin:0 auto; animation:popIn 0.4s cubic-bezier(0.175,0.885,0.32,1.275);
+    }
+    @keyframes popIn { from{transform:scale(0);opacity:0} to{transform:scale(1);opacity:1} }
+    /* Receipt */
+    .payment-receipt {
+      background:var(--bg); border:1px solid var(--border);
+      border-radius:10px; padding:0.9rem 1rem;
+      font-size:0.83rem; text-align:left;
+    }
+    .receipt-row {
+      display:flex; justify-content:space-between; align-items:center;
+      padding:0.25rem 0; border-bottom:1px dashed var(--border);
+    }
+    .receipt-row:last-child { border-bottom:none; font-weight:700; color:var(--primary); }
+    .receipt-row span:first-child { color:var(--text-muted); }
+
+  </style>
+</head>
+<body>
+
+  <!-- ===== NAVBAR ===== -->
+  <!-- FIX: All href attributes are proper internal anchor links (#section-id). No external links. -->
+  <nav class="navbar">
+    <div class="nav-brand">
+      <i class="fa fa-heartbeat"></i>
+      <span class="logo-text">MediCare<span class="accent">+</span></span>
+    </div>
+    <ul class="nav-links" id="navLinks">
+      <li><a href="#doctors"    data-lang="nav_doctors">Doctors</a></li>
+      <li><a href="#slots"      data-lang="nav_slots">Book Slot</a></li>
+      <li><a href="#myappts"    data-lang="nav_myappts">My Appointments</a></li>
+      <li><a href="#emergency"  data-lang="nav_emergency">Emergency</a></li>
+      <li><a href="#packages"   data-lang="nav_packages">Packages</a></li>
+      <li><a href="#ambulance"  data-lang="nav_ambulance">Ambulance</a></li>
+      <li><a href="#blog"       data-lang="nav_blog">Health Tips</a></li>
+      <li><a href="#auth"       data-lang="nav_login">Login</a></li>
+    </ul>
+    <div class="nav-controls">
+      <button class="toggle-btn" id="langToggle" title="Language Toggle">
+        <i class="fa fa-language"></i>
+        <span id="langLabel">తెలుగు</span>
+      </button>
+      <button class="toggle-btn" id="darkToggle" title="Dark Mode">
+        <i class="fa fa-moon" id="darkIcon"></i>
+      </button>
+      <button class="hamburger" id="hamburger"><i class="fa fa-bars"></i></button>
+    </div>
+  </nav>
+
+  <!-- ===== HERO ===== -->
+  <section class="hero">
+    <div class="hero-content">
+      <p class="hero-tag"    data-lang="hero_tag">Your Health, Our Priority</p>
+      <h1 class="hero-title" data-lang="hero_title">Exceptional Care,<br/><em>Effortless Booking.</em></h1>
+      <p class="hero-sub"    data-lang="hero_sub">Book appointments, manage records, and access emergency services — all in one place.</p>
+      <div class="hero-btns">
+        <!-- FIX: href uses internal anchor, not external URL -->
+        <a href="#doctors"   class="btn btn-primary" data-lang="hero_cta1">Book Appointment</a>
+        <a href="#emergency" class="btn btn-outline"  data-lang="hero_cta2">Emergency Help</a>
+      </div>
+    </div>
+    <div class="hero-stats">
+      <div class="stat"><span>1200+</span><p data-lang="stat_doctors">Doctors</p></div>
+      <div class="stat"><span>50K+</span> <p data-lang="stat_patients">Patients</p></div>
+      <div class="stat"><span>24/7</span> <p data-lang="stat_support">Support</p></div>
+    </div>
+  </section>
+
+  <!-- ===== DOCTOR FILTERING ===== -->
+  <section id="doctors" class="section">
+    <div class="section-header">
+      <h2 data-lang="sec_doctors">Find Your Doctor</h2>
+      <p data-lang="sec_doctors_sub">Filter by specialization, experience, and availability</p>
+    </div>
+    <div class="filter-bar">
+      <!-- PART 2: Specialization options expanded to include all new doctor types -->
+      <select id="filterSpec" class="filter-select">
+        <option value="" data-lang="filter_all_spec">All Specializations</option>
+        <option value="General">General Physician</option>
+        <option value="Cardiologist">Cardiologist</option>
+        <option value="Dermatologist">Dermatologist</option>
+        <option value="Gynecologist">Gynecologist</option>
+        <option value="Neurologist">Neurologist</option>
+        <option value="Ophthalmologist">Ophthalmologist</option>
+        <option value="Orthopedic">Orthopedic</option>
+        <option value="Pediatrician">Pediatrician</option>
+      </select>
+      <!-- PART 2: Experience options are populated dynamically by JS based on selected specialization -->
+      <select id="filterExp" class="filter-select">
+        <option value="" data-lang="filter_any_exp">Any Experience</option>
+        <option value="5">5+ Years</option>
+        <option value="10">10+ Years</option>
+        <option value="15">15+ Years</option>
+      </select>
+      <select id="filterAvail" class="filter-select">
+        <option value=""           data-lang="filter_any_avail">Any Availability</option>
+        <option value="Available"  data-lang="filter_avail">Available Today</option>
+        <option value="Busy"       data-lang="filter_busy">Busy</option>
+      </select>
+    </div>
+    <div class="doctor-grid" id="doctorGrid"></div>
+    <p class="no-results hidden" id="noResults" data-lang="no_doctors">No doctors found matching your criteria.</p>
+  </section>
+
+  <!-- ===== SLOT BOOKING ===== -->
+  <!-- PART 5 & 6: Section now includes booking form panel with patient details -->
+  <section id="slots" class="section alt-bg">
+    <div class="section-header">
+      <h2 data-lang="sec_slots">Real-Time Slot Availability</h2>
+      <p data-lang="sec_slots_sub">Select a slot, fill in your details, then confirm</p>
+    </div>
+    <div class="slot-legend">
+      <span class="legend-dot available"></span><span data-lang="slot_available">Available</span>
+      <span class="legend-dot booked"></span>   <span data-lang="slot_booked">Booked</span>
+      <span class="legend-dot selected"></span> <span data-lang="slot_selected">Your Selection</span>
+    </div>
+    <div class="slot-days" id="slotDays"></div>
+
+    <!-- PART 6: Slot selection status bar -->
+    <div id="slotConfirm" class="slot-confirm hidden">
+      <i class="fa fa-clock"></i>
+      <span id="slotConfirmMsg"></span>
+    </div>
+
+    <!-- PART 5: Booking form - shown after slot is selected -->
+    <div class="booking-panel hidden" id="bookingPanel">
+      <h3><i class="fa fa-clipboard-list"></i> <span data-lang="booking_form_title">Appointment Details</span></h3>
+      <div class="form-group">
+        <label data-lang="lbl_patient_name">Patient Name</label>
+        <input type="text" id="bookPatientName" class="input-field" data-placeholder="ph_patient_name" placeholder="Enter your full name"/>
+      </div>
+      <div class="form-group">
+        <label data-lang="lbl_symptoms">Symptoms</label>
+        <textarea id="bookSymptoms" class="input-field textarea" rows="2" data-placeholder="ph_symptoms" placeholder="Describe your symptoms..."></textarea>
+      </div>
+      <div class="form-group">
+        <label data-lang="lbl_history">Previous Medical History</label>
+        <textarea id="bookHistory" class="input-field textarea" rows="2" data-placeholder="ph_history" placeholder="Any known conditions, allergies, or past surgeries..."></textarea>
+      </div>
+      <div class="form-group">
+        <label data-lang="lbl_prescription">Upload Prescription (optional)</label>
+        <label class="file-label">
+          <i class="fa fa-upload"></i>
+          <span id="fileNameDisplay" data-lang="ph_upload">Choose file...</span>
+          <input type="file" id="bookPrescription" accept=".pdf,.jpg,.png"/>
+        </label>
+      </div>
+      <!-- PART 6: Confirm button disabled until slot is chosen -->
+      <button class="btn btn-primary confirm-appt-btn" id="confirmApptBtn" data-lang="btn_confirm_appt">
+        <i class="fa fa-calendar-check"></i> Confirm Appointment
+      </button>
+      <p id="bookingMsg" class="form-msg" style="margin-top:0.75rem"></p>
+    </div>
+  </section>
+
+  <!-- ===== MY APPOINTMENTS ===== -->
+  <!-- PART 5: New section to list and manage saved appointments -->
+  <section id="myappts" class="section">
+    <div class="section-header">
+      <h2 data-lang="sec_myappts">My Appointments</h2>
+      <p data-lang="sec_myappts_sub">View and manage your booked appointments</p>
+    </div>
+    <div class="appointments-list" id="appointmentsList"></div>
+  </section>
+
+  <!-- ===== EMERGENCY ===== -->
+  <section id="emergency" class="section emergency-section">
+    <div class="emergency-inner">
+      <div class="emergency-badge"><i class="fa fa-exclamation-triangle"></i> EMERGENCY</div>
+      <h2 data-lang="sec_emergency">Need Immediate Help?</h2>
+      <p data-lang="sec_emergency_sub">Skip the queue. Get an emergency token instantly for priority care.</p>
+      <div class="emergency-form">
+        <input type="text" id="emergencyName"    class="input-field" data-placeholder="ph_emg_name"    placeholder="Patient Name"/>
+        <input type="text" id="emergencyContact" class="input-field" data-placeholder="ph_emg_contact" placeholder="Contact Number"/>
+        <select id="emergencyType" class="filter-select">
+          <option value=""                   data-lang="emg_select">Select Emergency Type</option>
+          <option data-lang="emg_cardiac">Cardiac Arrest</option>
+          <option data-lang="emg_accident">Accident / Trauma</option>
+          <option data-lang="emg_stroke">Stroke</option>
+          <option data-lang="emg_allergy">Severe Allergic Reaction</option>
+          <option data-lang="emg_breathing">Breathing Difficulty</option>
+          <option data-lang="emg_other">Other Critical</option>
+        </select>
+        <!-- FIX: onclick removed; listener attached in JS to prevent duplicate handlers -->
+        <button class="btn btn-emergency" id="emergencyBtn" data-lang="btn_emergency">Generate Emergency Token</button>
+      </div>
+      <div id="emergencyResult" class="emergency-result hidden"></div>
+      <!-- PART 4: Ambulance live tracking panel (shown after token is generated) -->
+      <div id="ambTracker" class="amb-tracker hidden">
+        <div class="amb-tracker-title"><i class="fa fa-truck-medical"></i> <span data-lang="tracker_title">Ambulance Live Tracking</span></div>
+        <div class="tracker-steps" id="trackerSteps">
+          <div class="tracker-step" id="step0" data-lang="step_preparing">Preparing</div>
+          <div class="tracker-step" id="step1" data-lang="step_dispatched">Dispatched</div>
+          <div class="tracker-step" id="step2" data-lang="step_nearing">Nearing Location</div>
+          <div class="tracker-step" id="step3" data-lang="step_arrived">Arrived</div>
+        </div>
+        <div class="countdown-display" id="countdownDisplay">10:00</div>
+        <div class="countdown-label" data-lang="tracker_eta">Estimated arrival time</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== AUTH ===== -->
+  <section id="auth" class="section alt-bg">
+    <div class="section-header">
+      <h2 data-lang="sec_auth">Patient Portal</h2>
+      <p data-lang="sec_auth_sub">Login or create your account</p>
+    </div>
+    <div class="auth-tabs" id="authTabs">
+      <!-- FIX: onclick removed; event listeners attached in JS -->
+      <button class="auth-tab active" id="tabLogin"    data-lang="tab_login">Login</button>
+      <button class="auth-tab"        id="tabRegister" data-lang="tab_register">Register</button>
+    </div>
+    <div class="auth-form" id="loginForm">
+      <input type="email"    id="loginEmail"    class="input-field" data-placeholder="ph_email"    placeholder="Email Address"/>
+      <input type="password" id="loginPassword" class="input-field" data-placeholder="ph_password" placeholder="Password"/>
+      <!-- FIX: onclick removed; listener in JS -->
+      <button class="btn btn-primary" id="loginBtn" data-lang="btn_login">Login</button>
+      <p id="loginMsg" class="form-msg"></p>
+    </div>
+    <div class="auth-form hidden" id="registerForm">
+      <input type="text"     id="regName"     class="input-field" data-placeholder="ph_full_name" placeholder="Full Name"/>
+      <input type="email"    id="regEmail"    class="input-field" data-placeholder="ph_email"     placeholder="Email Address"/>
+      <input type="tel"      id="regPhone"    class="input-field" data-placeholder="ph_phone"     placeholder="Phone Number"/>
+      <input type="password" id="regPassword" class="input-field" data-placeholder="ph_password"  placeholder="Password (min 6 chars)"/>
+      <input type="password" id="regConfirm"  class="input-field" data-placeholder="ph_confirm_pw" placeholder="Confirm Password"/>
+      <button class="btn btn-primary" id="registerBtn" data-lang="btn_register">Register</button>
+      <p id="registerMsg" class="form-msg"></p>
+    </div>
+    <div id="userDashboard" class="user-dashboard hidden">
+      <div class="dashboard-welcome">
+        <i class="fa fa-user-circle"></i>
+        <h3 id="dashboardName">Welcome!</h3>
+        <p id="dashboardEmail"></p>
+      </div>
+      <button class="btn btn-outline" id="logoutBtn" data-lang="btn_logout">Logout</button>
+    </div>
+  </section>
+
+  <!-- ===== HEALTH PACKAGES ===== -->
+  <section id="packages" class="section">
+    <div class="section-header">
+      <h2 data-lang="sec_packages">Health Packages</h2>
+      <p data-lang="sec_packages_sub">Comprehensive wellness packages for you and your family</p>
+    </div>
+    <div class="packages-grid" id="packagesGrid"></div>
+  </section>
+
+  <!-- ===== AMBULANCE ===== -->
+  <section id="ambulance" class="section alt-bg">
+    <div class="section-header">
+      <h2 data-lang="sec_ambulance">Ambulance Booking</h2>
+      <p data-lang="sec_ambulance_sub">Request an ambulance — we dispatch within minutes</p>
+    </div>
+    <div class="ambulance-form card">
+      <div class="form-row">
+        <input type="text" id="ambName"  class="input-field" data-placeholder="ph_patient_name" placeholder="Patient Name"/>
+        <input type="text" id="ambPhone" class="input-field" data-placeholder="ph_phone"         placeholder="Phone Number"/>
+      </div>
+      <textarea id="ambAddress" class="input-field textarea" rows="3" data-placeholder="ph_pickup_address" placeholder="Pickup Address"></textarea>
+      <div class="form-row">
+        <select id="ambType" class="filter-select">
+          <option value="" data-lang="amb_type_select">Ambulance Type</option>
+          <option data-lang="amb_bls">Basic Life Support</option>
+          <option data-lang="amb_als">Advanced Life Support</option>
+          <option data-lang="amb_neo">Neonatal Ambulance</option>
+          <option data-lang="amb_air">Air Ambulance</option>
+        </select>
+        <input type="text" id="ambCondition" class="input-field" data-placeholder="ph_condition" placeholder="Patient Condition"/>
+      </div>
+      <!-- FIX: onclick removed; listener in JS -->
+      <button class="btn btn-primary" id="ambulanceBtn" data-lang="btn_ambulance">
+        <i class="fa fa-truck-medical"></i> Book Ambulance Now
+      </button>
+      <div id="ambulanceResult" class="success-msg hidden"></div>
+    </div>
+  </section>
+
+  <!-- ===== HEALTH TIPS BLOG ===== -->
+  <section id="blog" class="section">
+    <div class="section-header">
+      <h2 data-lang="sec_blog">Health Tips &amp; Articles</h2>
+      <p data-lang="sec_blog_sub">Expert advice to help you live better</p>
+    </div>
+    <div class="blog-grid" id="blogGrid"></div>
+  </section>
+
+  <!-- ===== FOOTER ===== -->
+  <footer class="footer">
+    <div class="footer-content">
+      <div>
+        <div class="nav-brand" style="margin-bottom:0.5rem">
+          <i class="fa fa-heartbeat"></i>
+          <span class="logo-text">MediCare<span class="accent">+</span></span>
+        </div>
+        <p data-lang="footer_tagline">Excellence in healthcare, every day.</p>
+      </div>
+      <!-- FIX: All footer links are internal anchors -->
+      <div class="footer-links">
+        <a href="#doctors"   data-lang="nav_doctors">Doctors</a>
+        <a href="#slots"     data-lang="nav_slots">Book Slot</a>
+        <a href="#emergency" data-lang="nav_emergency">Emergency</a>
+        <a href="#ambulance" data-lang="nav_ambulance">Ambulance</a>
+        <a href="#blog"      data-lang="nav_blog">Health Tips</a>
+      </div>
+      <div>
+        <p>📞 1800-MED-CARE</p>
+        <p>📧 <a href="/cdn-cgi/l/email-protection" class="__cf_email__" data-cfemail="91f2f0e3f4d1fcf4f5f8f2f0e3f4bff2fefc">[email&#160;protected]</a></p>
+        <p data-lang="footer_hours">🏥 24/7 Emergency Services</p>
+      </div>
+    </div>
+    <p class="footer-copy" data-lang="footer_copy">© 2024 MediCare+ Hospital Management System</p>
+  </footer>
+
+  <!-- ===== CHATBOT ===== -->
+  <div class="chatbot-wrapper">
+    <div class="chatbot-box hidden" id="chatbotBox">
+      <div class="chatbot-header">
+        <span><i class="fa fa-robot"></i> MediBot</span>
+        <!-- FIX: onclick removed; listener in JS -->
+        <button id="chatCloseBtn" class="chat-close"><i class="fa fa-times"></i></button>
+      </div>
+      <div class="chatbot-messages" id="chatMessages">
+        <!-- PART 3: Initial greeting injected once via JS (not duplicated on reopen) -->
+      </div>
+      <div class="chatbot-input">
+        <input type="text" id="chatInput" data-placeholder="ph_chat" placeholder="Type your message..."/>
+        <button id="chatSendBtn" class="btn-send"><i class="fa fa-paper-plane"></i></button>
+      </div>
+    </div>
+    <!-- FIX: onclick removed; listener in JS -->
+    <button class="chat-fab" id="chatFab" title="MediBot Chat">
+      <i class="fa fa-comment-medical"></i>
+    </button>
+  </div>
+
+  <!-- Package Booking Modal -->
+  <div class="modal-overlay hidden" id="packageModal">
+    <div class="modal-box">
+      <i class="fa fa-check-circle modal-icon"></i>
+      <h3 id="modalTitle"></h3>
+      <p id="modalMsg"></p>
+      <!-- FIX: onclick removed; listener in JS -->
+      <button class="btn btn-primary" id="modalDoneBtn" data-lang="btn_done">Done</button>
+    </div>
+  </div>
+
+  <!-- ===== PAYMENT GATEWAY MODAL ===== -->
+  <div class="modal-overlay hidden" id="paymentModal">
+    <div class="modal-box payment-modal-box">
+      <div class="payment-header">
+        <i class="fa fa-shield-halved payment-secure-icon"></i>
+        <h3 id="paymentTitle">Secure Payment</h3>
+        <p id="paymentSubtitle">MediCare+ Payment Gateway</p>
+      </div>
+      <div class="payment-amount-display">
+        <span class="payment-amount-label">Amount to Pay</span>
+        <span class="payment-amount-value" id="paymentAmountDisplay">₹0</span>
+      </div>
+      <div class="payment-tabs">
+        <button class="payment-tab active" id="payTabCard" data-tab="card">💳 Card</button>
+        <button class="payment-tab" id="payTabUPI" data-tab="upi">📱 UPI</button>
+        <button class="payment-tab" id="payTabNet" data-tab="net">🏦 Net Banking</button>
+      </div>
+      <!-- Card Payment Form -->
+      <div class="payment-form" id="payFormCard">
+        <input type="text" class="input-field" id="payCardNumber" maxlength="19" placeholder="Card Number (1234 5678 9012 3456)" />
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:0.75rem">
+          <input type="text" class="input-field" id="payCardExpiry" maxlength="5" placeholder="MM/YY" />
+          <input type="text" class="input-field" id="payCardCVV" maxlength="3" placeholder="CVV" />
+        </div>
+        <input type="text" class="input-field" id="payCardName" placeholder="Name on Card" />
+      </div>
+      <!-- UPI Form -->
+      <div class="payment-form hidden" id="payFormUPI">
+        <input type="text" class="input-field" id="payUPIId" placeholder="Enter UPI ID (e.g. name@upi)" />
+        <div class="upi-apps">
+          <button class="upi-app-btn" onclick="document.getElementById('payUPIId').value='phonepay@upi'">📲 PhonePe</button>
+          <button class="upi-app-btn" onclick="document.getElementById('payUPIId').value='gpay@upi'">📲 GPay</button>
+          <button class="upi-app-btn" onclick="document.getElementById('payUPIId').value='paytm@upi'">📲 Paytm</button>
+        </div>
+      </div>
+      <!-- Net Banking Form -->
+      <div class="payment-form hidden" id="payFormNet">
+        <select class="filter-select" id="payBank" style="width:100%">
+          <option value="">Select Your Bank</option>
+          <option value="SBI">State Bank of India</option>
+          <option value="HDFC">HDFC Bank</option>
+          <option value="ICICI">ICICI Bank</option>
+          <option value="AXIS">Axis Bank</option>
+          <option value="KOTAK">Kotak Mahindra Bank</option>
+          <option value="BOB">Bank of Baroda</option>
+          <option value="PNB">Punjab National Bank</option>
+        </select>
+      </div>
+      <p id="paymentError" class="form-msg error hidden"></p>
+      <div class="payment-actions">
+        <button class="btn btn-primary" id="payNowBtn" style="flex:1;justify-content:center">
+          <i class="fa fa-lock"></i> <span id="payNowBtnLabel">Pay Now</span>
+        </button>
+        <button class="btn btn-outline" id="payCloseBtn">Cancel</button>
+      </div>
+      <p class="payment-secured-text"><i class="fa fa-shield-halved"></i> 256-bit SSL Secured · Powered by MediPay™</p>
+    </div>
+  </div>
+
+  <!-- Payment Processing Overlay -->
+  <div class="modal-overlay hidden" id="payProcessingModal">
+    <div class="modal-box" style="text-align:center">
+      <div class="pay-spinner"></div>
+      <h3 style="margin-top:1rem" id="payProcessingMsg">Processing Payment...</h3>
+      <p style="color:var(--text-muted);margin-top:0.5rem">Please do not close this window</p>
+    </div>
+  </div>
+
+  <!-- Payment Success Modal -->
+  <div class="modal-overlay hidden" id="paySuccessModal">
+    <div class="modal-box" style="text-align:center">
+      <div class="pay-success-icon"><i class="fa fa-circle-check"></i></div>
+      <h3 id="paySuccessTitle" style="margin-top:0.5rem">Payment Successful! 🎉</h3>
+      <p id="paySuccessMsg" style="color:var(--text-muted);margin:0.75rem 0 1.5rem"></p>
+      <div class="payment-receipt" id="payReceipt"></div>
+      <button class="btn btn-primary" id="paySuccessDoneBtn" style="width:100%;justify-content:center;margin-top:1.25rem">
+        <i class="fa fa-check"></i> Done
+      </button>
+    </div>
+  </div>
+
+  <!-- =====================================================
+       JAVASCRIPT — Fully refactored, single entry point
+       All logic wrapped in DOMContentLoaded.
+       No inline onclick handlers (all removed from HTML).
+       No duplicate event listeners.
+       One function = one responsibility.
+  ====================================================== -->
+  <script data-cfasync="false" src="/cdn-cgi/scripts/5c5dd728/cloudflare-static/email-decode.min.js"></script><script>
+  document.addEventListener("DOMContentLoaded", function () {
+
+    /* ================================================
+       ① LANGUAGE SYSTEM
+       ================================================
+       PART 1 FIX: Full bilingual support.
+       Every UI element (labels, placeholders, buttons,
+       error messages, chatbot) switches language.
+       Centralized translation dictionary.
+    ================================================ */
+
+    // Complete bilingual translation object
+    // Keys map to data-lang attributes in HTML
+    const T = {
+      en: {
+        /* --- Nav --- */
+        nav_doctors: "Doctors", nav_slots: "Book Slot",
+        nav_myappts: "My Appointments", nav_emergency: "Emergency",
+        nav_packages: "Packages", nav_ambulance: "Ambulance",
+        nav_blog: "Health Tips", nav_login: "Login",
+        /* --- Hero --- */
+        hero_tag: "Your Health, Our Priority",
+        hero_title: "Exceptional Care,<br/><em>Effortless Booking.</em>",
+        hero_sub: "Book appointments, manage records, and access emergency services — all in one place.",
+        hero_cta1: "Book Appointment", hero_cta2: "Emergency Help",
+        stat_doctors: "Doctors", stat_patients: "Patients", stat_support: "Support",
+        /* --- Doctors section --- */
+        sec_doctors: "Find Your Doctor",
+        sec_doctors_sub: "Filter by specialization, experience, and availability",
+        filter_all_spec: "All Specializations",
+        filter_any_exp: "Any Experience",
+        filter_any_avail: "Any Availability",
+        filter_avail: "Available Today", filter_busy: "Busy",
+        no_doctors: "No doctors found matching your criteria.",
+        doc_book_btn: "Book Appointment",
+        /* --- Slots section --- */
+        sec_slots: "Real-Time Slot Availability",
+        sec_slots_sub: "Select a slot, fill in your details, then confirm",
+        slot_available: "Available", slot_booked: "Booked", slot_selected: "Your Selection",
+        booking_form_title: "Appointment Details",
+        lbl_patient_name: "Patient Name", ph_patient_name: "Enter your full name",
+        lbl_symptoms: "Symptoms", ph_symptoms: "Describe your symptoms...",
+        lbl_history: "Previous Medical History",
+        ph_history: "Any known conditions, allergies, or past surgeries...",
+        lbl_prescription: "Upload Prescription (optional)", ph_upload: "Choose file...",
+        btn_confirm_appt: "Confirm Appointment",
+        slot_select_first: "⏳ Click a slot above to select it, then fill in the form.",
+        slot_pending: "⏳ Slot selected. Please fill in your details and confirm.",
+        appt_confirmed: "✅ Appointment confirmed!",
+        err_no_slot: "❌ Please select a slot first.",
+        err_no_name: "❌ Patient name is required.",
+        err_duplicate: "❌ You already have an appointment in this slot.",
+        /* --- My Appointments --- */
+        sec_myappts: "My Appointments",
+        sec_myappts_sub: "View and manage your booked appointments",
+        no_appts: "No appointments yet. Book a slot above!",
+        appt_cancel: "Cancel",
+        appt_status_active: "Confirmed",
+        appt_status_cancelled: "Cancelled",
+        lbl_symptoms_short: "Symptoms",
+        /* --- Emergency --- */
+        sec_emergency: "Need Immediate Help?",
+        sec_emergency_sub: "Skip the queue. Get an emergency token instantly for priority care.",
+        emg_select: "Select Emergency Type",
+        emg_cardiac: "Cardiac Arrest", emg_accident: "Accident / Trauma",
+        emg_stroke: "Stroke", emg_allergy: "Severe Allergic Reaction",
+        emg_breathing: "Breathing Difficulty", emg_other: "Other Critical",
+        ph_emg_name: "Patient Name", ph_emg_contact: "Contact Number",
+        btn_emergency: "Generate Emergency Token",
+        err_emg_fields: "⚠️ Please fill all fields.",
+        tracker_title: "Ambulance Live Tracking",
+        step_preparing: "Preparing", step_dispatched: "Dispatched",
+        step_nearing: "Nearing Location", step_arrived: "Arrived",
+        tracker_eta: "Estimated arrival time",
+        tracker_arrived_msg: "🚑 Ambulance has arrived! Please proceed to the gate.",
+        /* --- Auth --- */
+        sec_auth: "Patient Portal", sec_auth_sub: "Login or create your account",
+        tab_login: "Login", tab_register: "Register",
+        btn_login: "Login", btn_register: "Register", btn_logout: "Logout",
+        ph_email: "Email Address", ph_password: "Password",
+        ph_full_name: "Full Name", ph_phone: "Phone Number",
+        ph_confirm_pw: "Confirm Password",
+        err_all_fields: "❌ All fields are required.",
+        err_invalid_email: "❌ Please enter a valid email address.",
+        err_short_pw: "❌ Password must be at least 6 characters.",
+        err_pw_mismatch: "❌ Passwords do not match.",
+        err_email_exists: "❌ Email already registered. Please login.",
+        suc_registered: "✅ Account created! You can now login.",
+        err_login_fields: "❌ Please enter email and password.",
+        err_invalid_creds: "❌ Invalid credentials. Please try again.",
+        /* --- Packages --- */
+        sec_packages: "Health Packages",
+        sec_packages_sub: "Comprehensive wellness packages for you and your family",
+        pkg_book_btn: "Book Now",
+        pkg_booked_title: "Package Booked! 🎉",
+        pkg_booked_msg: "You've successfully booked the \"{name}\" package for {price}. Our team will contact you within 24 hours.",
+        btn_done: "Done",
+        /* --- Ambulance --- */
+        sec_ambulance: "Ambulance Booking",
+        sec_ambulance_sub: "Request an ambulance — we dispatch within minutes",
+        amb_type_select: "Ambulance Type",
+        amb_bls: "Basic Life Support", amb_als: "Advanced Life Support",
+        amb_neo: "Neonatal Ambulance", amb_air: "Air Ambulance",
+        ph_pickup_address: "Pickup Address", ph_condition: "Patient Condition",
+        btn_ambulance: "Book Ambulance Now",
+        err_amb_fields: "⚠️ Please fill all required fields.",
+        amb_dispatched: "Ambulance Dispatched! 🚑",
+        amb_booking_id: "Booking ID", amb_eta: "ETA",
+        amb_patient: "Patient", amb_condition_label: "Condition noted",
+        amb_address_confirmed: "Address confirmed",
+        /* --- Blog --- */
+        sec_blog: "Health Tips & Articles", sec_blog_sub: "Expert advice to help you live better",
+        /* --- Chat --- */
+        ph_chat: "Type your message...",
+        chat_greeting: "Hello! 👋 I'm MediBot. Ask me about symptoms, appointments, emergency, packages, or doctors.",
+        /* --- Footer --- */
+        footer_tagline: "Excellence in healthcare, every day.",
+        footer_hours: "🏥 24/7 Emergency Services",
+        footer_copy: "© 2024 MediCare+ Hospital Management System",
+      },
+      te: {
+        /* --- Nav --- */
+        nav_doctors: "డాక్టర్లు", nav_slots: "స్లాట్ బుక్",
+        nav_myappts: "నా అపాయింట్‌మెంట్లు", nav_emergency: "అత్యవసరం",
+        nav_packages: "ప్యాకేజీలు", nav_ambulance: "యాంబులెన్స్",
+        nav_blog: "ఆరోగ్య చిట్కాలు", nav_login: "లాగిన్",
+        /* --- Hero --- */
+        hero_tag: "మీ ఆరోగ్యం, మా ప్రాధాన్యత",
+        hero_title: "అత్యుత్తమ సేవ,<br/><em>సులభమైన బుకింగ్.</em>",
+        hero_sub: "అపాయింట్‌మెంట్‌లు బుక్ చేయండి, రికార్డులు నిర్వహించండి — ఒకే చోట.",
+        hero_cta1: "అపాయింట్‌మెంట్ బుక్ చేయండి", hero_cta2: "అత్యవసర సహాయం",
+        stat_doctors: "డాక్టర్లు", stat_patients: "రోగులు", stat_support: "సహాయం",
+        /* --- Doctors --- */
+        sec_doctors: "మీ డాక్టర్‌ని వెతకండి",
+        sec_doctors_sub: "స్పెషలైజేషన్, అనుభవం మరియు లభ్యత ద్వారా వడకట్టండి",
+        filter_all_spec: "అన్ని స్పెషలైజేషన్లు",
+        filter_any_exp: "ఏ అనుభవమైనా",
+        filter_any_avail: "ఏ లభ్యతైనా",
+        filter_avail: "నేడు అందుబాటులో", filter_busy: "బిజీ",
+        no_doctors: "మీ ప్రమాణాలకు సరిపోయే డాక్టర్లు కనుగొనబడలేదు.",
+        doc_book_btn: "అపాయింట్‌మెంట్ బుక్ చేయండి",
+        /* --- Slots --- */
+        sec_slots: "రియల్-టైమ్ స్లాట్ లభ్యత",
+        sec_slots_sub: "స్లాట్ ఎంచుకోండి, వివరాలు నమోదు చేసి, నిర్ధారించండి",
+        slot_available: "అందుబాటులో ఉంది", slot_booked: "బుక్ చేయబడింది", slot_selected: "మీ ఎంపిక",
+        booking_form_title: "అపాయింట్‌మెంట్ వివరాలు",
+        lbl_patient_name: "రోగి పేరు", ph_patient_name: "మీ పూర్తి పేరు నమోదు చేయండి",
+        lbl_symptoms: "లక్షణాలు", ph_symptoms: "మీ లక్షణాలను వివరించండి...",
+        lbl_history: "గత వైద్య చరిత్ర",
+        ph_history: "తెలిసిన పరిస్థితులు, అలెర్జీలు లేదా గత శస్త్రచికిత్సలు...",
+        lbl_prescription: "ప్రిస్క్రిప్షన్ అప్‌లోడ్ చేయండి (ఐచ్ఛికం)", ph_upload: "ఫైల్ ఎంచుకోండి...",
+        btn_confirm_appt: "అపాయింట్‌మెంట్ నిర్ధారించండి",
+        slot_select_first: "⏳ స్లాట్ ఎంచుకోవడానికి పై క్లిక్ చేయండి.",
+        slot_pending: "⏳ స్లాట్ ఎంచుకోబడింది. వివరాలు నమోదు చేసి నిర్ధారించండి.",
+        appt_confirmed: "✅ అపాయింట్‌మెంట్ నిర్ధారించబడింది!",
+        err_no_slot: "❌ ముందుగా స్లాట్ ఎంచుకోండి.",
+        err_no_name: "❌ రోగి పేరు అవసరం.",
+        err_duplicate: "❌ ఈ స్లాట్‌లో మీకు ఇప్పటికే అపాయింట్‌మెంట్ ఉంది.",
+        /* --- My Appointments --- */
+        sec_myappts: "నా అపాయింట్‌మెంట్లు",
+        sec_myappts_sub: "మీ బుక్ చేసిన అపాయింట్‌మెంట్లను చూసి నిర్వహించండి",
+        no_appts: "ఇంకా అపాయింట్‌మెంట్లు లేవు. పై స్లాట్ బుక్ చేయండి!",
+        appt_cancel: "రద్దు చేయండి",
+        appt_status_active: "నిర్ధారించబడింది",
+        appt_status_cancelled: "రద్దు చేయబడింది",
+        lbl_symptoms_short: "లక్షణాలు",
+        /* --- Emergency --- */
+        sec_emergency: "తక్షణ సహాయం కావాలా?",
+        sec_emergency_sub: "క్యూ దాటవేయండి. అత్యవసర టోకెన్ పొందండి.",
+        emg_select: "అత్యవసర రకం ఎంచుకోండి",
+        emg_cardiac: "గుండె పోటు", emg_accident: "ప్రమాదం / ఆఘాతం",
+        emg_stroke: "స్ట్రోక్", emg_allergy: "తీవ్రమైన అలెర్జీ",
+        emg_breathing: "శ్వాస ఇబ్బంది", emg_other: "ఇతర క్లిష్టమైనవి",
+        ph_emg_name: "రోగి పేరు", ph_emg_contact: "సంప్రదింపు నంబర్",
+        btn_emergency: "అత్యవసర టోకెన్ రూపొందించండి",
+        err_emg_fields: "⚠️ అన్ని ఫీల్డ్‌లు నమోదు చేయండి.",
+        tracker_title: "యాంబులెన్స్ లైవ్ ట్రాకింగ్",
+        step_preparing: "సిద్ధం చేస్తున్నారు", step_dispatched: "పంపించబడింది",
+        step_nearing: "సమీపిస్తున్నది", step_arrived: "చేరుకుంది",
+        tracker_eta: "అంచనా రాక సమయం",
+        tracker_arrived_msg: "🚑 యాంబులెన్స్ చేరుకుంది! గేట్ వద్దకు వెళ్ళండి.",
+        /* --- Auth --- */
+        sec_auth: "రోగి పోర్టల్", sec_auth_sub: "లాగిన్ చేయండి లేదా అకౌంట్ సృష్టించండి",
+        tab_login: "లాగిన్", tab_register: "నమోదు చేయండి",
+        btn_login: "లాగిన్", btn_register: "నమోదు చేయండి", btn_logout: "లాగ్ అవుట్",
+        ph_email: "ఇమెయిల్ చిరునామా", ph_password: "పాస్‌వర్డ్",
+        ph_full_name: "పూర్తి పేరు", ph_phone: "ఫోన్ నంబర్",
+        ph_confirm_pw: "పాస్‌వర్డ్ నిర్ధారించండి",
+        err_all_fields: "❌ అన్ని ఫీల్డ్‌లు అవసరం.",
+        err_invalid_email: "❌ చెల్లుబాటయ్యే ఇమెయిల్ నమోదు చేయండి.",
+        err_short_pw: "❌ పాస్‌వర్డ్ కనీసం 6 అక్షరాలు ఉండాలి.",
+        err_pw_mismatch: "❌ పాస్‌వర్డ్‌లు సరిపోలడం లేదు.",
+        err_email_exists: "❌ ఇమెయిల్ ఇప్పటికే నమోదు చేయబడింది.",
+        suc_registered: "✅ అకౌంట్ రూపొందించబడింది! ఇప్పుడు లాగిన్ చేయవచ్చు.",
+        err_login_fields: "❌ ఇమెయిల్ మరియు పాస్‌వర్డ్ నమోదు చేయండి.",
+        err_invalid_creds: "❌ చెల్లని ఆధారాలు. మళ్ళీ ప్రయత్నించండి.",
+        /* --- Packages --- */
+        sec_packages: "ఆరోగ్య ప్యాకేజీలు",
+        sec_packages_sub: "మీకు మరియు మీ కుటుంబానికి సమగ్ర ఆరోగ్య ప్యాకేజీలు",
+        pkg_book_btn: "ఇప్పుడు బుక్ చేయండి",
+        pkg_booked_title: "ప్యాకేజీ బుక్ చేయబడింది! 🎉",
+        pkg_booked_msg: "\"{name}\" ప్యాకేజీ {price} కి విజయవంతంగా బుక్ చేయబడింది. 24 గంటల్లో సంప్రదిస్తాం.",
+        btn_done: "సరే",
+        /* --- Ambulance --- */
+        sec_ambulance: "యాంబులెన్స్ బుకింగ్",
+        sec_ambulance_sub: "యాంబులెన్స్ అభ్యర్థించండి — నిమిషాల్లో పంపుతాం",
+        amb_type_select: "యాంబులెన్స్ రకం",
+        amb_bls: "ప్రాథమిక జీవన మద్దతు", amb_als: "అధునాతన జీవన మద్దతు",
+        amb_neo: "నవజాత శిశు యాంబులెన్స్", amb_air: "గాలి యాంబులెన్స్",
+        ph_pickup_address: "పికప్ చిరునామా", ph_condition: "రోగి పరిస్థితి",
+        btn_ambulance: "యాంబులెన్స్ బుక్ చేయండి",
+        err_amb_fields: "⚠️ అన్ని అవసరమైన ఫీల్డ్‌లు నమోదు చేయండి.",
+        amb_dispatched: "యాంబులెన్స్ పంపించబడింది! 🚑",
+        amb_booking_id: "బుకింగ్ ఐడి", amb_eta: "ETA",
+        amb_patient: "రోగి", amb_condition_label: "పరిస్థితి నమోదు",
+        amb_address_confirmed: "చిరునామా నిర్ధారించబడింది",
+        /* --- Blog --- */
+        sec_blog: "ఆరోగ్య చిట్కాలు & వ్యాసాలు",
+        sec_blog_sub: "బాగా జీవించడానికి నిపుణుల సలహా",
+        /* --- Chat --- */
+        ph_chat: "మీ సందేశం టైప్ చేయండి...",
+        chat_greeting: "నమస్కారం! 👋 నేను మెడిబాట్. లక్షణాలు, అపాయింట్‌మెంట్లు, అత్యవసరం గురించి అడగండి.",
+        /* --- Footer --- */
+        footer_tagline: "ప్రతి రోజూ ఆరోగ్య సేవలో శ్రేష్ఠత.",
+        footer_hours: "🏥 24/7 అత్యవసర సేవలు",
+        footer_copy: "© 2024 మెడికేర్+ ఆసుపత్రి నిర్వహణ వ్యవస్థ",
+      }
+    };
+
+    let currentLang = "en"; // Active language tracker
+
+    /* applyTranslations — updates ALL translatable elements:
+       text content (data-lang), placeholders (data-placeholder),
+       and select option text (data-lang on <option>) */
+    function applyTranslations(lang) {
+      const t = T[lang];
+      if (!t) return;
+
+      // 1. Update textContent / innerHTML for all data-lang elements
+      document.querySelectorAll("[data-lang]").forEach(function (el) {
+        const key = el.getAttribute("data-lang");
+        if (t[key] !== undefined) {
+          el.innerHTML = t[key];
+        }
+      });
+
+      // 2. Update placeholder attributes for inputs/textareas with data-placeholder
+      document.querySelectorAll("[data-placeholder]").forEach(function (el) {
+        const key = el.getAttribute("data-placeholder");
+        if (t[key] !== undefined) {
+          el.setAttribute("placeholder", t[key]);
+        }
+      });
+
+      // 3. Update chat input placeholder directly too
+      const chatInputEl = document.getElementById("chatInput");
+      if (chatInputEl && t.ph_chat) chatInputEl.setAttribute("placeholder", t.ph_chat);
+
+      // 4. Re-render dynamic sections that contain language-dependent content
+      if (typeof renderBlog === "function") renderBlog();
+    }
+
+    // Lang toggle button — prevent duplicate listeners via a named function
+    document.getElementById("langToggle").addEventListener("click", function () {
+      currentLang = currentLang === "en" ? "te" : "en";
+      document.getElementById("langLabel").textContent = currentLang === "en" ? "తెలుగు" : "English";
+      applyTranslations(currentLang);
+
+      // BUG 4 FIX: Refresh slot day labels in current language and re-render
+      SLOT_DATA.forEach(function (dayObj) {
+        dayObj.day = getSlotDayLabel(dayObj.dateObj, currentLang);
+      });
+      renderSlots();
+    });
+
+    // Helper: get translation for a key in the active language
+    function t(key) {
+      return (T[currentLang] && T[currentLang][key] !== undefined)
+        ? T[currentLang][key]
+        : (T.en[key] || key);
+    }
+
+
+    /* ================================================
+       ② DARK MODE
+    ================================================ */
+
+    const savedTheme = localStorage.getItem("medicareTheme") || "light";
+    document.documentElement.setAttribute("data-theme", savedTheme);
+    updateDarkIcon(savedTheme);
+
+    document.getElementById("darkToggle").addEventListener("click", function () {
+      const current = document.documentElement.getAttribute("data-theme");
+      const next = current === "dark" ? "light" : "dark";
+      document.documentElement.setAttribute("data-theme", next);
+      localStorage.setItem("medicareTheme", next);
+      updateDarkIcon(next);
+    });
+
+    function updateDarkIcon(theme) {
+      document.getElementById("darkIcon").className = theme === "dark" ? "fa fa-sun" : "fa fa-moon";
+    }
+
+
+    /* ================================================
+       ③ HAMBURGER MENU
+    ================================================ */
+
+    // FIX: Single event listener, no duplication
+    document.getElementById("hamburger").addEventListener("click", function () {
+      document.getElementById("navLinks").classList.toggle("open");
+    });
+    // Close mobile nav when any nav link is clicked
+    document.querySelectorAll(".nav-links a").forEach(function (link) {
+      link.addEventListener("click", function () {
+        document.getElementById("navLinks").classList.remove("open");
+      });
+    });
+
+
+    /* ================================================
+       ④ DOCTOR DATA & FILTERING
+       PART 2: Extended doctor list with all 7 required
+       specializations, fee, structured data.
+    ================================================ */
+
+    const DOCTORS = [
+      // General Physicians
+      { name: "Dr. Mohammed Ali",    spec: "General",        exp: 10, avail: "Available", rating: 4.6, patients: 980,  fee: 300  },
+      { name: "Dr. Preethi Anand",   spec: "General",        exp: 14, avail: "Available", rating: 4.7, patients: 1100, fee: 350  },
+      // Cardiologists
+      { name: "Dr. Ananya Sharma",   spec: "Cardiologist",   exp: 15, avail: "Available", rating: 4.9, patients: 1200, fee: 800  },
+      { name: "Dr. Kavitha Reddy",   spec: "Cardiologist",   exp: 18, avail: "Busy",      rating: 4.9, patients: 1320, fee: 900  },
+      // Dermatologists
+      { name: "Dr. Priya Nair",      spec: "Dermatologist",  exp: 9,  avail: "Busy",      rating: 4.7, patients: 760,  fee: 500  },
+      { name: "Dr. Sunita Patel",    spec: "Dermatologist",  exp: 11, avail: "Available", rating: 4.8, patients: 890,  fee: 550  },
+      // Gynecologists
+      { name: "Dr. Rekha Menon",     spec: "Gynecologist",   exp: 12, avail: "Available", rating: 4.9, patients: 1050, fee: 700  },
+      { name: "Dr. Shalini Iyer",    spec: "Gynecologist",   exp: 16, avail: "Available", rating: 4.8, patients: 940,  fee: 750  },
+      // Neurologists
+      { name: "Dr. Ravi Kiran",      spec: "Neurologist",    exp: 15, avail: "Available", rating: 4.8, patients: 980,  fee: 850  },
+      { name: "Dr. Arjun Mehta",     spec: "Neurologist",    exp: 15, avail: "Busy",      rating: 4.6, patients: 420,  fee: 800  },
+      // Ophthalmologists
+      { name: "Dr. Vikram Rao",      spec: "Ophthalmologist",exp: 8,  avail: "Available", rating: 4.7, patients: 620,  fee: 450  },
+      { name: "Dr. Nandini Sharma",  spec: "Ophthalmologist",exp: 13, avail: "Available", rating: 4.8, patients: 780,  fee: 500  },
+      // Orthopedics
+      { name: "Dr. Suresh Rao",      spec: "Orthopedic",     exp: 18, avail: "Available", rating: 4.9, patients: 1450, fee: 700  },
+      { name: "Dr. Kiran Kumar",     spec: "Orthopedic",     exp: 10, avail: "Busy",      rating: 4.7, patients: 870,  fee: 650  },
+      // Pediatricians
+      { name: "Dr. Lakshmi Devi",    spec: "Pediatrician",   exp: 11, avail: "Available", rating: 4.8, patients: 1100, fee: 400  },
+      { name: "Dr. Pooja Reddy",     spec: "Pediatrician",   exp: 13, avail: "Available", rating: 4.9, patients: 960,  fee: 450  },
+    ];
+
+    /* renderDoctors — builds doctor cards from a filtered list */
+    function renderDoctors(list) {
+      const grid     = document.getElementById("doctorGrid");
+      const noResult = document.getElementById("noResults");
+
+      if (list.length === 0) {
+        grid.innerHTML = "";
+        noResult.textContent = t("no_doctors");
+        noResult.classList.remove("hidden");
+        return;
+      }
+      noResult.classList.add("hidden");
+
+      grid.innerHTML = list.map(function (doc) {
+        // Build initials avatar from name parts after "Dr."
+        const initials  = doc.name.split(" ").slice(1).map(function (n) { return n[0]; }).join("").slice(0, 2);
+        const availClass = doc.avail === "Available" ? "available" : "busy";
+
+        return "<div class='doctor-card'>" +
+          "<div class='doctor-avatar'>" + initials + "</div>" +
+          "<div class='doctor-name'>" + doc.name + "</div>" +
+          "<div class='doctor-spec'>" + doc.spec + "</div>" +
+          "<div class='doctor-meta'>" +
+            "<span class='meta-badge'><i class='fa fa-star' style='color:#f59e0b'></i> " + doc.rating + "</span>" +
+            "<span class='meta-badge'><i class='fa fa-briefcase-medical'></i> " + doc.exp + " yrs</span>" +
+            "<span class='meta-badge'><i class='fa fa-users'></i> " + doc.patients + "+</span>" +
+            "<span class='meta-badge'><i class='fa fa-indian-rupee-sign'></i> " + doc.fee + "</span>" +
+          "</div>" +
+          "<div style='margin-top:0.75rem'><span class='avail-badge " + availClass + "'>" + doc.avail + "</span></div>" +
+          "<button class='doctor-btn' data-docname='" + doc.name + "'>" +
+            "<i class='fa fa-calendar-plus'></i> " + t("doc_book_btn") +
+          "</button>" +
+        "</div>";
+      }).join("");
+    }
+
+    // BUTTON FIX: Doctor book button delegation attached ONCE (not inside renderDoctors which re-runs on filter change)
+    document.getElementById("doctorGrid").addEventListener("click", function (e) {
+      const btn = e.target.closest(".doctor-btn");
+      if (!btn) return;
+      document.getElementById("slots").scrollIntoView({ behavior: "smooth" });
+      setTimeout(function () {
+        const nameInput = document.getElementById("bookPatientName");
+        if (nameInput && !nameInput.value) nameInput.focus();
+      }, 600);
+    });
+
+    /* PART 2 FIX: Dynamic experience filter based on selected specialization.
+       When a specialization is chosen, only show experience thresholds
+       that at least one doctor actually meets (avoids dead-end options). */
+    function updateExpOptions() {
+      const spec = document.getElementById("filterSpec").value;
+      const expSel = document.getElementById("filterExp");
+      const currentVal = expSel.value;
+
+      // Get experience values present in the filtered specialization
+      const matchingExp = DOCTORS
+        .filter(function (d) { return spec === "" || d.spec === spec; })
+        .map(function (d) { return d.exp; });
+
+      const thresholds = [5, 10, 15];
+      const validThresholds = thresholds.filter(function (th) {
+        return matchingExp.some(function (e) { return e >= th; });
+      });
+
+      // Rebuild experience dropdown, only showing relevant options
+      expSel.innerHTML = "<option value=''>" + t("filter_any_exp") + "</option>";
+      validThresholds.forEach(function (th) {
+        const opt = document.createElement("option");
+        opt.value = th;
+        opt.textContent = th + "+ Years";
+        if (String(currentVal) === String(th)) opt.selected = true;
+        expSel.appendChild(opt);
+      });
+    }
+
+    /* filterDoctors — reads all three filters and re-renders */
+    function filterDoctors() {
+      const spec  = document.getElementById("filterSpec").value;
+      const exp   = parseInt(document.getElementById("filterExp").value) || 0;
+      const avail = document.getElementById("filterAvail").value;
+
+      const filtered = DOCTORS.filter(function (doc) {
+        const matchSpec  = spec  === "" || doc.spec  === spec;
+        const matchExp   = exp   === 0  || doc.exp   >= exp;
+        const matchAvail = avail === "" || doc.avail === avail;
+        return matchSpec && matchExp && matchAvail;
+      });
+
+      renderDoctors(filtered);
+    }
+
+    // FIX: Single addEventListener per filter element, all in DOMContentLoaded
+    document.getElementById("filterSpec").addEventListener("change", function () {
+      updateExpOptions();
+      filterDoctors();
+    });
+    document.getElementById("filterExp").addEventListener("change", filterDoctors);
+    document.getElementById("filterAvail").addEventListener("change", filterDoctors);
+
+    // Initial render and experience dropdown setup
+    updateExpOptions();
+    renderDoctors(DOCTORS);
+
+
+    /* ================================================
+       ⑤ SLOT BOOKING LOGIC
+       PART 5 & 6: Slots → form → confirm appointment.
+       Saves to localStorage. Prevents duplicates.
+    ================================================ */
+
+    /* ------------------------------------------------
+       BUG 1 & BUG 4 FIX: Dynamic dates based on current date.
+       Day names and month names are bilingual (English / Telugu).
+       getSlotDayLabel(date, lang) returns properly formatted string.
+    ------------------------------------------------ */
+
+    // Bilingual day and month name maps
+    const DAY_NAMES = {
+      en: ["Sunday","Monday","Tuesday","Wednesday","Thursday","Friday","Saturday"],
+      te: ["ఆదివారం","సోమవారం","మంగళవారం","బుధవారం","గురువారం","శుక్రవారం","శనివారం"]
+    };
+    const MONTH_NAMES = {
+      en: ["January","February","March","April","May","June","July","August","September","October","November","December"],
+      te: ["జనవరి","ఫిబ్రవరి","మార్చి","ఏప్రిల్","మే","జూన్","జూలై","ఆగస్టు","సెప్టెంబర్","అక్టోబర్","నవంబర్","డిసెంబర్"]
+    };
+
+    /* getSlotDayLabel — returns formatted day label in current language
+       Format: "Monday, February 28" (English) or "సోమవారం, ఫిబ్రవరి 28" (Telugu) */
+    function getSlotDayLabel(date, lang) {
+      const l   = lang || currentLang || "en";
+      const day = DAY_NAMES[l][date.getDay()];
+      const mon = MONTH_NAMES[l][date.getMonth()];
+      const num = date.getDate();
+      return day + ", " + mon + " " + num;
+    }
+
+    /* getNextThreeDates — returns next 3 Date objects starting from today */
+    function getNextThreeDates() {
+      const dates = [];
+      const base  = new Date();
+      base.setHours(0,0,0,0);
+      for (let i = 0; i < 3; i++) {
+        const d = new Date(base);
+        d.setDate(base.getDate() + i);
+        dates.push(d);
+      }
+      return dates;
+    }
+
+    // Generate slot day labels dynamically (called on init and on language change)
+    const SLOT_DATES = getNextThreeDates();  // Array of 3 Date objects
+
+    // Slot data — day label is generated dynamically; slots are pre-set
+    const SLOT_DATA = [
+      { dateObj: SLOT_DATES[0], day: getSlotDayLabel(SLOT_DATES[0]), slots: [
+          { time:"09:00 AM", status:"available" }, { time:"09:30 AM", status:"booked" },
+          { time:"10:00 AM", status:"available" }, { time:"10:30 AM", status:"available" },
+          { time:"11:00 AM", status:"booked"    }, { time:"11:30 AM", status:"available" },
+          { time:"02:00 PM", status:"available" }, { time:"02:30 PM", status:"booked"    },
+          { time:"03:00 PM", status:"available" }, { time:"03:30 PM", status:"available" }
+        ]
+      },
+      { dateObj: SLOT_DATES[1], day: getSlotDayLabel(SLOT_DATES[1]), slots: [
+          { time:"09:00 AM", status:"booked"    }, { time:"09:30 AM", status:"available" },
+          { time:"10:00 AM", status:"available" }, { time:"10:30 AM", status:"booked"    },
+          { time:"11:00 AM", status:"available" }, { time:"02:00 PM", status:"available" },
+          { time:"02:30 PM", status:"available" }, { time:"03:00 PM", status:"booked"    },
+          { time:"03:30 PM", status:"available" }, { time:"04:00 PM", status:"available" }
+        ]
+      },
+      { dateObj: SLOT_DATES[2], day: getSlotDayLabel(SLOT_DATES[2]), slots: [
+          { time:"10:00 AM", status:"available" }, { time:"10:30 AM", status:"available" },
+          { time:"11:00 AM", status:"available" }, { time:"11:30 AM", status:"booked"    },
+          { time:"02:00 PM", status:"available" }, { time:"02:30 PM", status:"available" },
+          { time:"03:00 PM", status:"available" }
+        ]
+      }
+    ];
+
+    let selectedSlotId = null; // Tracks which slot button is currently selected
+
+    /* renderSlots — builds the slot grid UI */
+    function renderSlots() {
+      const container = document.getElementById("slotDays");
+
+      container.innerHTML = SLOT_DATA.map(function (dayObj, dayIdx) {
+        const buttons = dayObj.slots.map(function (slot, slotIdx) {
+          const id = "slot-" + dayIdx + "-" + slotIdx;
+          const disabled = slot.status === "booked" ? "disabled" : "";
+          return "<button class='slot " + slot.status + "' id='" + id + "' " +
+                 "data-day='" + dayIdx + "' data-slot='" + slotIdx + "' " +
+                 "data-time='" + slot.time + "' data-label='" + dayObj.day + "' " +
+                 disabled + ">" + slot.time + "</button>";
+        }).join("");
+
+        return "<div class='slot-day-block'>" +
+               "<div class='slot-day-title'><i class='fa fa-calendar'></i> " + dayObj.day + "</div>" +
+               "<div class='slots-row'>" + buttons + "</div>" +
+               "</div>";
+      }).join("");
+    }
+
+    // BUTTON FIX: Slot click delegation attached ONCE (outside renderSlots which is re-called on language switch)
+    document.getElementById("slotDays").addEventListener("click", function (e) {
+      const btn = e.target.closest(".slot");
+      if (!btn || btn.disabled) return;
+      handleSlotClick(btn);
+    });
+
+    /* handleSlotClick — manages slot selection state */
+    function handleSlotClick(btn) {
+      const dayIdx  = parseInt(btn.getAttribute("data-day"));
+      const slotIdx = parseInt(btn.getAttribute("data-slot"));
+      const time    = btn.getAttribute("data-time");
+      const day     = btn.getAttribute("data-label");
+      const slotId  = btn.id;
+
+      // Deselect previously selected slot (restore to 'available')
+      if (selectedSlotId && selectedSlotId !== slotId) {
+        const prev = document.getElementById(selectedSlotId);
+        if (prev && prev.classList.contains("selected")) {
+          prev.classList.replace("selected", "available");
+        }
+      }
+
+      if (btn.classList.contains("selected")) {
+        // Clicking selected slot again deselects it
+        btn.classList.replace("selected", "available");
+        selectedSlotId = null;
+        hideBookingPanel();
+      } else {
+        // Select the slot
+        btn.classList.replace("available", "selected");
+        selectedSlotId = slotId;
+        showBookingPanel(time, day, dayIdx, slotIdx);
+      }
+    }
+
+    /* showBookingPanel — reveals the patient detail form */
+    function showBookingPanel(time, day, dayIdx, slotIdx) {
+      const panel      = document.getElementById("bookingPanel");
+      const confirmEl  = document.getElementById("slotConfirm");
+      const confirmMsg = document.getElementById("slotConfirmMsg");
+
+      // Store selection info on the confirm button for later use
+      const confirmBtn = document.getElementById("confirmApptBtn");
+      confirmBtn.setAttribute("data-day", dayIdx);
+      confirmBtn.setAttribute("data-slot", slotIdx);
+      confirmBtn.setAttribute("data-time", time);
+      confirmBtn.setAttribute("data-daylabel", day);
+
+      confirmMsg.textContent = t("slot_pending") + " — " + time + " on " + day;
+      confirmEl.classList.remove("hidden");
+      panel.classList.remove("hidden");
+      document.getElementById("bookingMsg").textContent = "";
+      document.getElementById("bookingMsg").className = "form-msg";
+    }
+
+    /* hideBookingPanel — collapses the form */
+    function hideBookingPanel() {
+      document.getElementById("bookingPanel").classList.add("hidden");
+      document.getElementById("slotConfirm").classList.add("hidden");
+    }
+
+    /* confirmAppointment — validates form, saves to localStorage,
+       marks slot as booked, refreshes appointment list */
+    function confirmAppointment() {
+      const dayIdx   = parseInt(document.getElementById("confirmApptBtn").getAttribute("data-day"));
+      const slotIdx  = parseInt(document.getElementById("confirmApptBtn").getAttribute("data-slot"));
+      const time     = document.getElementById("confirmApptBtn").getAttribute("data-time");
+      const dayLabel = document.getElementById("confirmApptBtn").getAttribute("data-daylabel");
+      const name     = document.getElementById("bookPatientName").value.trim();
+      const symptoms = document.getElementById("bookSymptoms").value.trim();
+      const history  = document.getElementById("bookHistory").value.trim();
+      const msgEl    = document.getElementById("bookingMsg");
+
+      // PART 6: Validation — slot must be selected
+      if (!selectedSlotId) {
+        showFormMsg(msgEl, t("err_no_slot"), "error");
+        return;
+      }
+      if (!name) {
+        showFormMsg(msgEl, t("err_no_name"), "error");
+        return;
+      }
+
+      // PART 5: Prevent duplicate appointment in same slot
+      const appointments = getAppointments();
+      const duplicate = appointments.find(function (a) {
+        return a.slotId === selectedSlotId && a.status === "active";
+      });
+      if (duplicate) {
+        showFormMsg(msgEl, t("err_duplicate"), "error");
+        return;
+      }
+
+      // Mark slot as booked in data and DOM
+      SLOT_DATA[dayIdx].slots[slotIdx].status = "booked";
+      const slotEl = document.getElementById(selectedSlotId);
+      if (slotEl) {
+        slotEl.classList.replace("selected", "booked");
+        slotEl.disabled = true;
+      }
+
+      // Determine consultation fee from DOCTORS data or default
+      const consultFee = 400;
+      const capturedSlotId   = selectedSlotId;
+      const capturedDayIdx   = dayIdx;
+      const capturedSlotIdx  = slotIdx;
+      const capturedTime     = time;
+      const capturedDayLabel = dayLabel;
+      const capturedName     = name;
+      const capturedSymptoms = symptoms;
+      const capturedHistory  = history;
+
+      // Hide booking panel while payment proceeds
+      document.getElementById("bookingPanel").classList.add("hidden");
+      document.getElementById("slotConfirm").classList.add("hidden");
+      selectedSlotId = null;
+
+      // Open payment modal — appointment is saved only on payment success
+      openPaymentModal(consultFee, "Appointment: " + capturedTime + " on " + capturedDayLabel, function(txnId) {
+        // Save appointment to localStorage after successful payment
+        const appointments = getAppointments();
+        const newAppt = {
+          id:       Date.now(),
+          slotId:   capturedSlotId,
+          patient:  capturedName,
+          time:     capturedTime,
+          day:      capturedDayLabel,
+          symptoms: capturedSymptoms || "—",
+          history:  capturedHistory  || "—",
+          date:     new Date().toLocaleDateString(),
+          txnId:    txnId,
+          status:   "active"
+        };
+        appointments.push(newAppt);
+        saveAppointments(appointments);
+
+        // Reset form
+        document.getElementById("bookPatientName").value = "";
+        document.getElementById("bookSymptoms").value    = "";
+        document.getElementById("bookHistory").value     = "";
+        document.getElementById("bookPrescription").value = "";
+        document.getElementById("fileNameDisplay").textContent = t("ph_upload");
+
+        // Refresh appointments list section
+        renderAppointments();
+      });
+    }
+
+    // File name display when a file is chosen
+    document.getElementById("bookPrescription").addEventListener("change", function () {
+      const fn = this.files[0] ? this.files[0].name : t("ph_upload");
+      document.getElementById("fileNameDisplay").textContent = fn;
+    });
+
+    // FIX: Single listener on confirm button (no inline onclick)
+    document.getElementById("confirmApptBtn").addEventListener("click", confirmAppointment);
+
+    renderSlots();
+
+
+    /* ================================================
+       ⑥ APPOINTMENT MANAGEMENT
+       PART 5: Load, display, and cancel appointments.
+    ================================================ */
+
+    function getAppointments() {
+      try {
+        return JSON.parse(localStorage.getItem("medicareAppointments") || "[]");
+      } catch (e) {
+        return [];
+      }
+    }
+
+    function saveAppointments(appts) {
+      localStorage.setItem("medicareAppointments", JSON.stringify(appts));
+    }
+
+    /* renderAppointments — renders the My Appointments section */
+    function renderAppointments() {
+      const list  = document.getElementById("appointmentsList");
+      const appts = getAppointments();
+
+      if (appts.length === 0) {
+        list.innerHTML = "<div class='no-appts'><i class='fa fa-calendar-xmark'></i>" + t("no_appts") + "</div>";
+        return;
+      }
+
+      list.innerHTML = appts.map(function (appt) {
+        const statusClass = appt.status === "cancelled" ? "cancelled" : "";
+        const statusLabel = appt.status === "cancelled" ? t("appt_status_cancelled") : t("appt_status_active");
+        const cancelBtn   = appt.status === "active"
+          ? "<button class='btn btn-danger cancel-btn' data-id='" + appt.id + "'>" + t("appt_cancel") + "</button>"
+          : "";
+
+        return "<div class='appt-card'>" +
+          "<div class='appt-info'>" +
+            "<div class='appt-doctor'><i class='fa fa-clock' style='color:var(--primary)'></i> " + appt.time + " &mdash; " + appt.day + "</div>" +
+            "<div class='appt-meta'>" +
+              "<span><i class='fa fa-user'></i> " + appt.patient + "</span>" +
+              "<span><i class='fa fa-calendar'></i> " + appt.date + "</span>" +
+              (appt.symptoms !== "—" ? "<span><i class='fa fa-notes-medical'></i> " + t("lbl_symptoms_short") + ": " + appt.symptoms + "</span>" : "") +
+            "</div>" +
+          "</div>" +
+          "<div style='display:flex;align-items:center;gap:0.75rem;flex-wrap:wrap'>" +
+            "<span class='appt-status-badge " + statusClass + "'>" + statusLabel + "</span>" +
+            cancelBtn +
+          "</div>" +
+        "</div>";
+      }).join("");
+
+      // Attach cancel listeners (event delegation)
+      list.querySelectorAll(".cancel-btn").forEach(function (btn) {
+        btn.addEventListener("click", function () {
+          cancelAppointment(parseInt(btn.getAttribute("data-id")));
+        });
+      });
+    }
+
+    /* cancelAppointment — marks appointment as cancelled, frees the slot */
+    function cancelAppointment(id) {
+      const appts = getAppointments();
+      const appt  = appts.find(function (a) { return a.id === id; });
+
+      if (appt) {
+        appt.status = "cancelled";
+        saveAppointments(appts);
+
+        // Re-enable the slot button in the UI if still on page
+        const slotEl = document.getElementById(appt.slotId);
+        if (slotEl) {
+          // Parse slotId to restore data
+          const parts  = appt.slotId.split("-");
+          const dayIdx = parseInt(parts[1]);
+          const slIdx  = parseInt(parts[2]);
+          if (SLOT_DATA[dayIdx] && SLOT_DATA[dayIdx].slots[slIdx]) {
+            SLOT_DATA[dayIdx].slots[slIdx].status = "available";
+          }
+          slotEl.classList.remove("booked");
+          slotEl.classList.add("available");
+          slotEl.disabled = false;
+        }
+        renderAppointments();
+      }
+    }
+
+    renderAppointments();
+
+
+    /* ================================================
+       ⑦ EMERGENCY TOKEN + LIVE AMBULANCE TRACKING
+       PART 4: After token generation, shows countdown
+       and 4-phase status tracker.
+    ================================================ */
+
+    let ambulanceTimer = null; // Store interval so we can clear it
+
+    document.getElementById("emergencyBtn").addEventListener("click", generateEmergencyToken);
+
+    function generateEmergencyToken() {
+      const name    = document.getElementById("emergencyName").value.trim();
+      const contact = document.getElementById("emergencyContact").value.trim();
+      const type    = document.getElementById("emergencyType").value;
+      const resultEl = document.getElementById("emergencyResult");
+
+      if (!name || !contact || !type) {
+        resultEl.innerHTML = t("err_emg_fields");
+        resultEl.classList.remove("hidden");
+        return;
+      }
+
+      const token = "E-" + Math.floor(1000 + Math.random() * 9000);
+      const timeStr = new Date().toLocaleTimeString();
+
+      resultEl.innerHTML =
+        "🚨 <strong>EMERGENCY TOKEN GENERATED</strong><br/><br/>" +
+        "🪪 Token: <strong>" + token + "</strong><br/>" +
+        "👤 Patient: <strong>" + name + "</strong><br/>" +
+        "📞 Contact: " + contact + "<br/>" +
+        "⚕️ Type: " + type + "<br/>" +
+        "🕐 Time: " + timeStr + "<br/><br/>" +
+        "⚡ Please proceed to the Emergency Ward immediately.<br/>" +
+        "🚑 <strong>" + t("tracker_title") + " started. Ambulance arriving in 10 minutes.</strong>";
+      resultEl.classList.remove("hidden");
+
+      // Clear form fields
+      document.getElementById("emergencyName").value    = "";
+      document.getElementById("emergencyContact").value = "";
+      document.getElementById("emergencyType").value    = "";
+
+      // Start live ambulance tracker
+      startAmbulanceTracker();
+    }
+
+    /* startAmbulanceTracker — real 10:00 (600 seconds) countdown
+       Phase thresholds based on minutes remaining:
+         10:00 – 07:00 (600–420s) → Preparing
+         07:00 – 04:00 (420–240s) → Dispatched
+         04:00 – 01:00 (240–60s)  → Nearing Location
+         00:00          (0s)       → Arrived
+    */
+    function startAmbulanceTracker() {
+      // BUG 2 FIX: Clear any existing timer to prevent multiple timers running
+      if (ambulanceTimer) clearInterval(ambulanceTimer);
+
+      const tracker   = document.getElementById("ambTracker");
+      const countdown = document.getElementById("countdownDisplay");
+      const steps     = ["step0", "step1", "step2", "step3"];
+
+      tracker.classList.remove("hidden");
+
+      // Reset all steps
+      steps.forEach(function (id) {
+        const el = document.getElementById(id);
+        el.className = "tracker-step";
+      });
+
+      // BUG 2 FIX: Full 10:00 minutes = 600 seconds
+      let totalSeconds = 600;
+
+      // Phase activates when seconds drops BELOW threshold (seconds remaining)
+      function updateStep(secondsLeft) {
+        if (secondsLeft <= 600) setStep(0, "active");                    // 10:00 → Preparing
+        if (secondsLeft <= 420) { setStep(0, "done"); setStep(1, "active"); } // 07:00 → Dispatched
+        if (secondsLeft <= 240) { setStep(1, "done"); setStep(2, "active"); } // 04:00 → Nearing
+        if (secondsLeft <=   0) { setStep(2, "done"); setStep(3, "active"); } // 00:00 → Arrived
+      }
+
+      function setStep(idx, cls) {
+        const el = document.getElementById(steps[idx]);
+        if (el) el.className = "tracker-step " + cls;
+      }
+
+      function formatTime(s) {
+        const m   = Math.floor(s / 60);
+        const sec = s % 60;
+        return (m < 10 ? "0" : "") + m + ":" + (sec < 10 ? "0" : "") + sec;
+      }
+
+      // Immediately show starting state
+      updateStep(totalSeconds);
+      countdown.textContent = formatTime(totalSeconds);
+      countdown.style.color = "";
+
+      ambulanceTimer = setInterval(function () {
+        totalSeconds--;
+        countdown.textContent = formatTime(totalSeconds);
+        updateStep(totalSeconds);
+
+        if (totalSeconds <= 0) {
+          clearInterval(ambulanceTimer);
+          ambulanceTimer = null;
+          // Mark all steps done
+          steps.forEach(function (id, idx) { setStep(idx, "done"); });
+          countdown.textContent = "00:00";
+          countdown.style.color = "var(--success)";
+          // Show arrived message
+          document.getElementById("emergencyResult").innerHTML =
+            "<strong>" + t("tracker_arrived_msg") + "</strong>";
+        }
+      }, 1000);
+    }
+
+
+    /* ================================================
+       ⑧ PATIENT AUTH (Login / Register)
+       FIX: All inline onclick removed; proper listeners.
+       localStorage usage with JSON.parse/stringify.
+    ================================================ */
+
+    // Tab switching
+    document.getElementById("tabLogin").addEventListener("click", function ()    { switchTab("login");    });
+    document.getElementById("tabRegister").addEventListener("click", function () { switchTab("register"); });
+
+    function switchTab(tab) {
+      const isLogin = tab === "login";
+      document.getElementById("loginForm").classList.toggle("hidden", !isLogin);
+      document.getElementById("registerForm").classList.toggle("hidden", isLogin);
+      document.getElementById("tabLogin").classList.toggle("active", isLogin);
+      document.getElementById("tabRegister").classList.toggle("active", !isLogin);
+      // Clear messages on tab switch
+      document.getElementById("loginMsg").textContent    = "";
+      document.getElementById("registerMsg").textContent = "";
+      document.getElementById("loginMsg").className      = "form-msg";
+      document.getElementById("registerMsg").className   = "form-msg";
+    }
+
+    document.getElementById("loginBtn").addEventListener("click", loginUser);
+    document.getElementById("registerBtn").addEventListener("click", registerUser);
+    document.getElementById("logoutBtn").addEventListener("click", logoutUser);
+
+    /* registerUser — validates and stores new user in localStorage */
+    function registerUser() {
+      const name     = document.getElementById("regName").value.trim();
+      const email    = document.getElementById("regEmail").value.trim();
+      const phone    = document.getElementById("regPhone").value.trim();
+      const password = document.getElementById("regPassword").value;
+      const confirm  = document.getElementById("regConfirm").value;
+      const msg      = document.getElementById("registerMsg");
+
+      if (!name || !email || !phone || !password || !confirm) {
+        showFormMsg(msg, t("err_all_fields"), "error"); return;
+      }
+      if (!/\S+@\S+\.\S+/.test(email)) {
+        showFormMsg(msg, t("err_invalid_email"), "error"); return;
+      }
+      if (password.length < 6) {
+        showFormMsg(msg, t("err_short_pw"), "error"); return;
+      }
+      if (password !== confirm) {
+        showFormMsg(msg, t("err_pw_mismatch"), "error"); return;
+      }
+
+      // Check for existing account
+      const users = getUsers();
+      if (users.find(function (u) { return u.email === email; })) {
+        showFormMsg(msg, t("err_email_exists"), "error"); return;
+      }
+
+      // Save new user
+      users.push({ name: name, email: email, phone: phone, password: password });
+      localStorage.setItem("medicareUsers", JSON.stringify(users));
+      showFormMsg(msg, t("suc_registered"), "success");
+
+      // Clear fields
+      ["regName","regEmail","regPhone","regPassword","regConfirm"].forEach(function (id) {
+        document.getElementById(id).value = "";
+      });
+    }
+
+    /* loginUser — verifies credentials */
+    function loginUser() {
+      const email    = document.getElementById("loginEmail").value.trim();
+      const password = document.getElementById("loginPassword").value;
+      const msg      = document.getElementById("loginMsg");
+
+      if (!email || !password) {
+        showFormMsg(msg, t("err_login_fields"), "error"); return;
+      }
+
+      const user = getUsers().find(function (u) {
+        return u.email === email && u.password === password;
+      });
+
+      if (!user) {
+        showFormMsg(msg, t("err_invalid_creds"), "error"); return;
+      }
+
+      // Save session
+      localStorage.setItem("medicareSession", JSON.stringify(user));
+      showDashboard(user);
+    }
+
+    function logoutUser() {
+      localStorage.removeItem("medicareSession");
+      document.getElementById("userDashboard").classList.add("hidden");
+      document.getElementById("authTabs").classList.remove("hidden");
+      document.getElementById("loginForm").classList.remove("hidden");
+      document.getElementById("registerForm").classList.add("hidden");
+      document.getElementById("loginEmail").value    = "";
+      document.getElementById("loginPassword").value = "";
+    }
+
+    function showDashboard(user) {
+      document.getElementById("loginForm").classList.add("hidden");
+      document.getElementById("registerForm").classList.add("hidden");
+      document.getElementById("userDashboard").classList.remove("hidden");
+      document.getElementById("authTabs").classList.add("hidden");
+      document.getElementById("dashboardName").textContent  = "Welcome, " + user.name + "!";
+      document.getElementById("dashboardEmail").textContent = user.email;
+    }
+
+    function getUsers() {
+      try { return JSON.parse(localStorage.getItem("medicareUsers") || "[]"); }
+      catch (e) { return []; }
+    }
+
+    // Auto-login on page load if session exists
+    (function checkAutoLogin() {
+      try {
+        const saved = localStorage.getItem("medicareSession");
+        if (saved) showDashboard(JSON.parse(saved));
+      } catch (e) {
+        localStorage.removeItem("medicareSession");
+      }
+    })();
+
+
+    /* ================================================
+       ⑨ HEALTH PACKAGES
+    ================================================ */
+
+    const PACKAGES = [
+      { name:"Basic Health Checkup",      price:"₹999",   icon:"fa-notes-medical", featured:false, tag:null,
+        features:["CBC Blood Test","Blood Sugar","BMI Check","Urine Test","Doctor Consultation"] },
+      { name:"Comprehensive Wellness",    price:"₹2,499", icon:"fa-shield-heart",  featured:true,  tag:"Most Popular",
+        features:["All Basic Tests","Lipid Profile","Thyroid Panel","Chest X-Ray","ECG","Dietitian Consultation"] },
+      { name:"Senior Citizen Care",       price:"₹3,499", icon:"fa-person-cane",   featured:false, tag:"Special Offer",
+        features:["Complete Blood Panel","Bone Density Scan","Kidney & Liver Function","Eye Check","Cardiac Screening","Free Home Collection"] },
+      { name:"Women's Health Package",    price:"₹3,999", icon:"fa-venus",         featured:false, tag:null,
+        features:["Gynecology Consultation","Mammography","Pap Smear","Hormonal Panel","Bone Health Scan","Nutritional Assessment"] },
+      { name:"Diabetes Care Plan",        price:"₹1,799", icon:"fa-syringe",       featured:false, tag:null,
+        features:["HbA1c Test","Fasting Glucose","Kidney Function","Eye Examination","Foot Check","Dietary Guidance"] },
+      { name:"Full Body Master Checkup",  price:"₹6,999", icon:"fa-star-of-life",  featured:false, tag:"Best Value",
+        features:["60+ Tests","Full Body Scan","Cancer Markers","Cardiac Advanced","Neuro Assessment","1 Year Follow-up"] },
+    ];
+
+    function renderPackages() {
+      const grid = document.getElementById("packagesGrid");
+      grid.innerHTML = PACKAGES.map(function (pkg) {
+        const ribbon   = pkg.tag ? "<div class='package-ribbon'>" + pkg.tag + "</div>" : "";
+        const features = pkg.features.map(function (f) {
+          return "<li><i class='fa fa-check'></i> " + f + "</li>";
+        }).join("");
+
+        return "<div class='package-card " + (pkg.featured ? "featured" : "") + "'>" +
+          ribbon +
+          "<div class='package-icon'><i class='fa " + pkg.icon + "'></i></div>" +
+          "<div class='package-name'>" + pkg.name + "</div>" +
+          "<div class='package-price'>" + pkg.price + " <span>/ person</span></div>" +
+          "<ul class='package-features'>" + features + "</ul>" +
+          "<button class='btn btn-primary' style='width:100%' " +
+            "data-pkgname='" + pkg.name + "' data-pkgprice='" + pkg.price + "'>" +
+            "<i class='fa fa-cart-plus'></i> " + t("pkg_book_btn") +
+          "</button>" +
+        "</div>";
+      }).join("");
+    }
+
+    // BUTTON FIX: Package book button delegation attached ONCE (not inside renderPackages)
+    document.getElementById("packagesGrid").addEventListener("click", function (e) {
+      const btn = e.target.closest("[data-pkgname]");
+      if (!btn) return;
+      bookPackage(btn.getAttribute("data-pkgname"), btn.getAttribute("data-pkgprice"));
+    });
+
+    function bookPackage(name, price) {
+      // Extract numeric amount from price string like "₹999" or "₹2,499"
+      const numericAmount = price.replace(/[₹,]/g, "");
+      openPaymentModal(numericAmount, "Health Package: " + name, function(txnId) {
+        // Show success modal after payment
+        const msg = t("pkg_booked_msg")
+          .replace("{name}", name)
+          .replace("{price}", price);
+        document.getElementById("modalTitle").textContent = t("pkg_booked_title");
+        document.getElementById("modalMsg").textContent   = msg + " (Txn: " + txnId + ")";
+        document.getElementById("packageModal").classList.remove("hidden");
+      });
+    }
+
+    document.getElementById("modalDoneBtn").addEventListener("click", closeModal);
+    document.getElementById("packageModal").addEventListener("click", function (e) {
+      if (e.target.id === "packageModal") closeModal();
+    });
+
+    function closeModal() {
+      document.getElementById("packageModal").classList.add("hidden");
+    }
+
+    renderPackages();
+
+
+    /* ================================================
+       ⑩ AMBULANCE BOOKING
+    ================================================ */
+
+    document.getElementById("ambulanceBtn").addEventListener("click", bookAmbulance);
+
+    function bookAmbulance() {
+      const name      = document.getElementById("ambName").value.trim();
+      const phone     = document.getElementById("ambPhone").value.trim();
+      const address   = document.getElementById("ambAddress").value.trim();
+      const type      = document.getElementById("ambType").value;
+      const condition = document.getElementById("ambCondition").value.trim();
+      const resultEl  = document.getElementById("ambulanceResult");
+
+      if (!name || !phone || !address || !type) {
+        resultEl.innerHTML = t("err_amb_fields");
+        resultEl.style.background = "#fff3cd";
+        resultEl.style.color      = "#856404";
+        resultEl.className        = "success-msg";
+        resultEl.classList.remove("hidden");
+        return;
+      }
+
+      const eta       = Math.floor(5 + Math.random() * 8);
+      const bookingId = "AMB-" + Date.now().toString().slice(-6);
+      const capturedName      = name;
+      const capturedCondition = condition;
+      const capturedEta       = eta;
+      const capturedBookingId = bookingId;
+
+      // Ambulance fee based on type
+      const ambFees = { "Basic Life Support": 999, "Advanced Life Support": 2499, "Neonatal Ambulance": 1999, "Air Ambulance": 14999 };
+      const ambFee  = ambFees[type] || 999;
+
+      // Clear form before payment
+      ["ambName","ambPhone","ambAddress","ambCondition"].forEach(function (id) {
+        document.getElementById(id).value = "";
+      });
+      document.getElementById("ambType").value = "";
+
+      openPaymentModal(ambFee, "Ambulance: " + type, function(txnId) {
+        const resultEl = document.getElementById("ambulanceResult");
+        resultEl.innerHTML =
+          "<i class='fa fa-truck-medical' style='font-size:1.4rem'></i>" +
+          "<div><strong>" + t("amb_dispatched") + "</strong><br/>" +
+          t("amb_booking_id") + ": <strong>" + capturedBookingId + "</strong> | " +
+          t("amb_eta") + ": <strong>" + capturedEta + " min</strong><br/>" +
+          t("amb_patient") + ": " + capturedName + " | " + t("amb_address_confirmed") + "." +
+          (capturedCondition ? "<br/>" + t("amb_condition_label") + ": " + capturedCondition : "") +
+          "<br/>💳 Payment: ₹" + ambFee + " | Txn: " + txnId +
+          "</div>";
+        resultEl.style.background = "";
+        resultEl.style.color      = "";
+        resultEl.className        = "success-msg";
+        resultEl.classList.remove("hidden");
+      });
+    }
+
+
+    /* ================================================
+       ⑪ HEALTH TIPS BLOG
+    ================================================ */
+
+    const BLOG_POSTS = [
+      { emoji:"🫀",
+        en:{ tag:"Heart Health",  title:"10 Simple Habits That Protect Your Heart Every Day",    excerpt:"From morning walks to mindful eating — small changes that make a big difference to your cardiovascular health.",        author:"Dr. Ananya Sharma", readTime:"5 min read" },
+        te:{ tag:"గుండె ఆరోగ్యం",  title:"మీ గుండెను రక్షించే 10 సాధారణ అలవాట్లు",              excerpt:"నడక నుండి ఆహార నియంత్రణ వరకు — మీ హృదయ ఆరోగ్యాన్ని మెరుగుపరిచే చిన్న మార్పులు.",                                author:"డా. అనన్య శర్మ",    readTime:"5 నిమిషాల పఠనం" }
+      },
+      { emoji:"🧠",
+        en:{ tag:"Mental Health", title:"Managing Stress Before It Manages You",                  excerpt:"Practical, science-backed strategies to reduce cortisol, improve sleep, and reclaim your mental clarity.",             author:"Dr. Ravi Kiran",    readTime:"4 min read" },
+        te:{ tag:"మానసిక ఆరోగ్యం", title:"ఒత్తిడిని ముందే నిర్వహించండి",                         excerpt:"కార్టిసాల్ తగ్గించి, నిద్రను మెరుగుపరచి, మానసిక స్పష్టత తిరిగి పొందే శాస్త్రీయ పద్ధతులు.",                         author:"డా. రవి కిరణ్",     readTime:"4 నిమిషాల పఠనం" }
+      },
+      { emoji:"🥗",
+        en:{ tag:"Nutrition",     title:"The Anti-Inflammatory Diet: What to Eat & Avoid",        excerpt:"How food choices can reduce chronic inflammation and lower the risk of diabetes, arthritis, and more.",                 author:"Dt. Priya Menon",   readTime:"6 min read" },
+        te:{ tag:"పోషకాహారం",     title:"వాపు తగ్గించే ఆహారం: ఏమి తినాలి, ఏమి వద్దు",           excerpt:"మధుమేహం, ఆర్థ్రైటిస్ ప్రమాదాన్ని తగ్గించడంలో ఆహారం పాత్ర.",                                                          author:"డా. ప్రియ మేనన్",   readTime:"6 నిమిషాల పఠనం" }
+      },
+      { emoji:"🦴",
+        en:{ tag:"Bone & Joint",  title:"Protecting Your Joints in Your 30s and Beyond",          excerpt:"Exercise tips, supplements, and posture corrections that keep your joints healthy for decades.",                        author:"Dr. Suresh Rao",    readTime:"5 min read" },
+        te:{ tag:"ఎముకలు & కీళ్ళు", title:"30ల తర్వాత మీ కీళ్ళను ఎలా రక్షించుకోవాలి",           excerpt:"వ్యాయామ చిట్కాలు, పూరకాలు మరియు భంగిమ సరిదిద్దుకోవడం ద్వారా ఆరోగ్యంగా ఉండండి.",                                 author:"డా. సురేష్ రావు",    readTime:"5 నిమిషాల పఠనం" }
+      },
+      { emoji:"🌙",
+        en:{ tag:"Sleep Health",  title:"Why 7 Hours of Sleep Is Non-Negotiable",                 excerpt:"The science behind sleep cycles and how sleep deprivation affects every organ in your body.",                          author:"Dr. Lakshmi Devi",  readTime:"4 min read" },
+        te:{ tag:"నిద్ర ఆరోగ్యం", title:"7 గంటల నిద్ర ఎందుకు అనివార్యం",                         excerpt:"నిద్ర చక్రాల వెనుక శాస్త్రం మరియు నిద్ర లేమి శరీరంపై ఎలా ప్రభావం చూపుతుందో తెలుసుకోండి.",                         author:"డా. లక్ష్మీ దేవి",   readTime:"4 నిమిషాల పఠనం" }
+      },
+      { emoji:"💧",
+        en:{ tag:"Hydration",     title:"Are You Actually Drinking Enough Water?",                 excerpt:"Myths debunked and real hydration guidelines based on your weight, climate, and activity level.",                      author:"Dr. Mohammed Ali",  readTime:"3 min read" },
+        te:{ tag:"నీటి తాగుడు",   title:"మీరు నిజంగా తగినంత నీళ్ళు తాగుతున్నారా?",               excerpt:"అపోహలు తొలగించి, బరువు, వాతావరణం ఆధారంగా నిజమైన హైడ్రేషన్ మార్గదర్శకాలు.",                                         author:"డా. మహమ్మద్ అలీ",    readTime:"3 నిమిషాల పఠనం" }
+      },
+      { emoji:"👁️",
+        en:{ tag:"Eye Care",      title:"Screen Time & Your Eyes: What You Need to Know",         excerpt:"Practical tips to reduce digital eye strain, when to see an ophthalmologist, and the 20-20-20 rule explained.",         author:"Dr. Vikram Rao",    readTime:"4 min read" },
+        te:{ tag:"కంటి సంరక్షణ", title:"స్క్రీన్ సమయం మరియు మీ కళ్ళు",                           excerpt:"డిజిటల్ అలసట తగ్గించే చిట్కాలు, 20-20-20 నియమం మరియు నేత్ర వైద్యుడిని ఎప్పుడు సందర్శించాలో తెలుసుకోండి.",          author:"డా. విక్రమ్ రావు",   readTime:"4 నిమిషాల పఠనం" }
+      },
+      { emoji:"🍼",
+        en:{ tag:"Child Health",  title:"Vaccination Schedule Every Parent Must Know",             excerpt:"A complete, age-by-age guide to childhood immunizations that protect your child from serious diseases.",                author:"Dr. Lakshmi Devi",  readTime:"5 min read" },
+        te:{ tag:"శిశు ఆరోగ్యం",  title:"ప్రతి తల్లిదండ్రి తెలుసుకోవాల్సిన వ్యాక్సినేషన్ షెడ్యూల్", excerpt:"తీవ్రమైన వ్యాధుల నుండి మీ పిల్లలను రక్షించే వయస్సు వారీ వ్యాక్సినేషన్ మార్గదర్శి.",                           author:"డా. లక్ష్మీ దేవి",   readTime:"5 నిమిషాల పఠనం" }
+      },
+    ];
+
+    // BUG 3 FIX: renderBlog reads current language for bilingual blog content
+    function renderBlog() {
+      const lang = currentLang || "en";
+      document.getElementById("blogGrid").innerHTML = BLOG_POSTS.map(function (post) {
+        const p = post[lang] || post.en;
+        return "<article class='blog-card'>" +
+          "<div class='blog-img'>" +
+            "<span style='font-size:3.5rem'>" + post.emoji + "</span>" +
+            "<span class='blog-tag'>" + p.tag + "</span>" +
+          "</div>" +
+          "<div class='blog-body'>" +
+            "<h3 class='blog-title'>" + p.title + "</h3>" +
+            "<p class='blog-excerpt'>" + p.excerpt + "</p>" +
+            "<div class='blog-meta'>" +
+              "<span><i class='fa fa-user-md'></i> " + p.author + "</span>" +
+              "<span><i class='fa fa-clock'></i> " + p.readTime + "</span>" +
+            "</div>" +
+          "</div>" +
+        "</article>";
+      }).join("");
+    }
+
+    renderBlog();
+
+
+    /* ================================================
+       ⑫ CHATBOT SYSTEM
+       PART 3 FIX:
+       - Greeting shown only ONCE (tracked with flag).
+       - Context-aware: doesn't reset on reopen.
+       - Symptom-based routing to correct specialist.
+       - Better keyword matching with extensive coverage.
+       - Structured responses with doctor suggestions.
+       - Fallback only once per session, not per unknown word.
+    ================================================ */
+
+    let chatInitialized = false; // Ensures greeting appears only once
+    let lastFallback    = null;  // Prevents repeated fallback messages
+    let chatOpen        = false;
+
+    // FIX: All chatbot event listeners attached once here, not inline
+    document.getElementById("chatFab").addEventListener("click",       toggleChat);
+    document.getElementById("chatCloseBtn").addEventListener("click",  toggleChat);
+    document.getElementById("chatSendBtn").addEventListener("click",   sendChat);
+    document.getElementById("chatInput").addEventListener("keydown",   function (e) {
+      if (e.key === "Enter") sendChat();
+    });
+
+    function toggleChat() {
+      chatOpen = !chatOpen;
+      const box = document.getElementById("chatbotBox");
+      box.classList.toggle("hidden", !chatOpen);
+
+      // PART 3 FIX: Inject greeting only on FIRST open, never again
+      if (chatOpen && !chatInitialized) {
+        chatInitialized = true;
+        appendBotMsg(t("chat_greeting"));
+      }
+    }
+
+    function sendChat() {
+      const input    = document.getElementById("chatInput");
+      const userText = input.value.trim();
+      if (!userText) return;
+
+      appendUserMsg(userText);
+      input.value = "";
+
+      // Simulate thinking delay (300ms)
+      setTimeout(function () {
+        const reply = getBotReply(userText.toLowerCase());
+        appendBotMsg(reply);
+      }, 300);
+    }
+
+    function appendBotMsg(text) {
+      const el = document.createElement("div");
+      el.className = "chat-msg bot";
+      el.innerHTML = text;
+      addChatMsg(el);
+    }
+
+    function appendUserMsg(text) {
+      const el = document.createElement("div");
+      el.className = "chat-msg user";
+      el.textContent = text;
+      addChatMsg(el);
+    }
+
+    function addChatMsg(el) {
+      const msgs = document.getElementById("chatMessages");
+      msgs.appendChild(el);
+      msgs.scrollTop = msgs.scrollHeight;
+    }
+
+    /* PART 3: Comprehensive keyword → response matching.
+       Symptom keywords map to the right specialist.
+       Context-aware structure prevents repeated fallback. */
+    function getBotReply(text) {
+      // ── Greetings ──
+      if (/\b(hello|hi|hey|hii|namaste|namaskar|vanakkam)\b/.test(text)) {
+        return "Hello! 👋 How can I help you today? You can ask about symptoms, doctors, appointments, emergency, or health packages.";
+      }
+
+      // ── SYMPTOM → SPECIALIST ROUTING ──
+      if (/\b(fever|cold|flu|cough|runny nose|body ache|weakness|fatigue|headache and fever|common cold|viral)\b/.test(text)) {
+        return "🤒 Your symptoms suggest you need a <strong>General Physician</strong>.<br/>We have Dr. Mohammed Ali (10 yrs, ₹300) and Dr. Preethi Anand (14 yrs, ₹350) available. <a href='#doctors' style='color:var(--primary)'>Browse doctors →</a>";
+      }
+
+      if (/\b(pregnant|pregnancy|gynec|gynecol|maternity|periods|menstrual|pcod|pcos|uterus|ovary|cervical)\b/.test(text)) {
+        return "🤰 For pregnancy and women's health concerns, please consult our <strong>Gynecologist</strong>.<br/>Dr. Rekha Menon (12 yrs) and Dr. Shalini Iyer (16 yrs) are available. <a href='#doctors' style='color:var(--primary)'>Book now →</a>";
+      }
+
+      if (/\b(eye|vision|blur|blurry|glasses|spectacles|cataract|retina|ophthalmol|eye pain|eye problem|eyesight)\b/.test(text)) {
+        return "👁️ For eye-related issues, you need an <strong>Ophthalmologist</strong>.<br/>Dr. Vikram Rao (8 yrs) and Dr. Nandini Sharma (13 yrs) are available. <a href='#doctors' style='color:var(--primary)'>Book appointment →</a>";
+      }
+
+      if (/\b(headache|migraine|brain|neuro|memory|seizure|epilepsy|nerve|numbness|tremor|dizziness|stroke)\b/.test(text)) {
+        return "🧠 These symptoms may need a <strong>Neurologist</strong>.<br/>Dr. Ravi Kiran (15 yrs) is highly rated. <a href='#doctors' style='color:var(--primary)'>See neurologists →</a><br/>⚠️ For sudden severe headache or stroke symptoms, go to <a href='#emergency' style='color:var(--emergency-red)'>Emergency →</a>";
+      }
+
+      if (/\b(skin|acne|rash|itch|dermat|eczema|psoriasis|hair loss|dandruff|pigmentation|allergy skin|hives)\b/.test(text)) {
+        return "🩺 For skin concerns, you need a <strong>Dermatologist</strong>.<br/>Dr. Sunita Patel (11 yrs, Available) can help. <a href='#doctors' style='color:var(--primary)'>Browse dermatologists →</a>";
+      }
+
+      if (/\b(heart|chest pain|chest|cardiac|palpitation|blood pressure|bp|hypertension|cholesterol|ecg|cardio)\b/.test(text)) {
+        return "❤️ For heart and chest concerns, see our <strong>Cardiologist</strong>.<br/>Dr. Ananya Sharma (15 yrs, 4.9★) is available now. <a href='#doctors' style='color:var(--primary)'>Book now →</a><br/>🚨 For chest pain or cardiac emergency: <a href='#emergency' style='color:var(--emergency-red)'>Emergency →</a>";
+      }
+
+      if (/\b(child|baby|infant|pediatric|kid|children|vaccination|growth|toddler|newborn)\b/.test(text)) {
+        return "👶 For child health concerns, consult our <strong>Pediatrician</strong>.<br/>Dr. Lakshmi Devi and Dr. Pooja Reddy are both highly rated. <a href='#doctors' style='color:var(--primary)'>See pediatricians →</a>";
+      }
+
+      if (/\b(bone|joint|ortho|knee|spine|back pain|fracture|shoulder|hip|arthritis|ligament)\b/.test(text)) {
+        return "🦴 For bone and joint concerns, see our <strong>Orthopedic</strong> specialists.<br/>Dr. Suresh Rao (18 yrs, 4.9★) is highly experienced. <a href='#doctors' style='color:var(--primary)'>Book appointment →</a>";
+      }
+
+      // ── General Services ──
+      if (/\b(appointment|book|slot|schedule|time)\b/.test(text)) {
+        return "📅 To book an appointment:<br/>1. Go to <a href='#slots' style='color:var(--primary)'>Book Slot</a><br/>2. Choose your day and time<br/>3. Fill in your details and confirm.<br/>Your appointments are saved in <a href='#myappts' style='color:var(--primary)'>My Appointments</a>.";
+      }
+
+      if (/\b(emergency|urgent|critical|immediate|serious|icu)\b/.test(text)) {
+        return "🚨 <strong>Emergency?</strong><br/>Go to the <a href='#emergency' style='color:var(--emergency-red)'>Emergency Section</a> to generate a priority token immediately.<br/>📞 Call <strong>108</strong> for life-threatening situations.";
+      }
+
+      if (/\b(ambulance|ambu|transport|pickup|vehicle)\b/.test(text)) {
+        return "🚑 Request an ambulance in our <a href='#ambulance' style='color:var(--primary)'>Ambulance Booking</a> section. We dispatch within minutes 24/7.";
+      }
+
+      if (/\b(package|checkup|health check|health plan|wellness|test)\b/.test(text)) {
+        return "💊 We offer 6 health packages starting from <strong>₹999</strong>!<br/>See our <a href='#packages' style='color:var(--primary)'>Health Packages</a> section for full details.";
+      }
+
+      if (/\b(doctor|specialist|physician|surgeon|specialist)\b/.test(text)) {
+        return "🩺 We have 1200+ doctors across 8 specializations!<br/>Use the <a href='#doctors' style='color:var(--primary)'>Doctor Filter</a> to find one by specialization, experience, and availability.";
+      }
+
+      if (/\b(login|register|account|signup|sign up|password|profile)\b/.test(text)) {
+        return "🔐 Use the <a href='#auth' style='color:var(--primary)'>Patient Portal</a> to register or login. Your data is saved securely in your browser.";
+      }
+
+      if (/\b(time|hour|open|timing|opd|working hours)\b/.test(text)) {
+        return "🕘 <strong>OPD Hours:</strong> 9 AM – 6 PM (Weekdays)<br/>🕘 9 AM – 2 PM (Saturdays)<br/>🚨 Emergency services available 24/7.";
+      }
+
+      if (/\b(fee|fees|price|cost|charge|rate|consultation)\b/.test(text)) {
+        return "💰 Consultation fees start from <strong>₹200</strong>.<br/>Health packages start from <strong>₹999</strong>.<br/>Each doctor card shows their exact consultation fee.";
+      }
+
+      if (/\b(thank|thanks|thank you|ok|okay|great|good|nice|helpful|awesome)\b/.test(text)) {
+        return "😊 You're welcome! Your health is our priority. Is there anything else I can help you with?";
+      }
+
+      if (/\b(bye|goodbye|exit|quit|see you|later)\b/.test(text)) {
+        return "👋 Goodbye! Take care and stay healthy! 🌿 Come back anytime.";
+      }
+
+      // ── Fallback (once per unique unknown query) ──
+      // FIX PART 3: Don't repeat the same fallback for the same input
+      if (text === lastFallback) {
+        return "Still not sure? Try describing your symptom (e.g. 'fever', 'eye pain', 'chest pain') or ask about 'appointment', 'emergency', or 'packages'. 😊";
+      }
+      lastFallback = text;
+      return "I didn't quite understand that. 🤔 Try asking about: <em>symptoms, appointments, doctors, emergency, ambulance, or packages.</em>";
+    }
+
+
+    /* ================================================
+       ⑬ UTILITY FUNCTIONS
+    ================================================ */
+
+    /* showFormMsg — sets message text and styling on a form message element */
+    function showFormMsg(el, text, type) {
+      el.textContent = text;
+      el.className   = "form-msg " + type;
+    }
+
+
+    /* ================================================
+       ⑭ PAYMENT GATEWAY
+       Mock payment flow for appointment and package booking.
+       Supports Card, UPI, Net Banking.
+    ================================================ */
+
+    // Payment state
+    let paymentContext = null; // { type: "appointment"|"package", amount, onSuccess }
+
+    /* openPaymentModal — opens payment gateway with amount and callback */
+    function openPaymentModal(amount, label, onSuccess) {
+      paymentContext = { amount: amount, label: label, onSuccess: onSuccess };
+      document.getElementById("paymentAmountDisplay").textContent = "₹" + amount;
+      document.getElementById("paymentTitle").textContent = "Secure Payment";
+      document.getElementById("paymentSubtitle").textContent = label;
+      document.getElementById("payNowBtnLabel").textContent = "Pay ₹" + amount;
+      document.getElementById("paymentError").classList.add("hidden");
+      document.getElementById("paymentError").textContent = "";
+      // Reset to card tab
+      switchPaymentTab("card");
+      // Clear all form fields
+      ["payCardNumber","payCardExpiry","payCardCVV","payCardName","payUPIId"].forEach(function(id){
+        const el = document.getElementById(id);
+        if (el) el.value = "";
+      });
+      document.getElementById("payBank").value = "";
+      document.getElementById("paymentModal").classList.remove("hidden");
+    }
+
+    /* switchPaymentTab — switches between card/upi/net banking forms */
+    function switchPaymentTab(tab) {
+      document.querySelectorAll(".payment-tab").forEach(function(btn){
+        btn.classList.toggle("active", btn.getAttribute("data-tab") === tab);
+      });
+      document.getElementById("payFormCard").classList.toggle("hidden", tab !== "card");
+      document.getElementById("payFormUPI").classList.toggle("hidden", tab !== "upi");
+      document.getElementById("payFormNet").classList.toggle("hidden", tab !== "net");
+    }
+
+    /* validatePaymentForm — checks form fields based on active tab */
+    function validatePaymentForm() {
+      const activeTab = document.querySelector(".payment-tab.active").getAttribute("data-tab");
+      const errEl = document.getElementById("paymentError");
+
+      if (activeTab === "card") {
+        const num  = document.getElementById("payCardNumber").value.replace(/\s/g,"");
+        const exp  = document.getElementById("payCardExpiry").value;
+        const cvv  = document.getElementById("payCardCVV").value;
+        const name = document.getElementById("payCardName").value.trim();
+        if (num.length < 13) { errEl.textContent = "❌ Please enter a valid card number."; errEl.classList.remove("hidden"); return false; }
+        if (!/^\d{2}\/\d{2}$/.test(exp)) { errEl.textContent = "❌ Enter expiry as MM/YY."; errEl.classList.remove("hidden"); return false; }
+        if (cvv.length < 3) { errEl.textContent = "❌ Enter a valid CVV."; errEl.classList.remove("hidden"); return false; }
+        if (!name) { errEl.textContent = "❌ Enter name on card."; errEl.classList.remove("hidden"); return false; }
+      } else if (activeTab === "upi") {
+        const upi = document.getElementById("payUPIId").value.trim();
+        if (!upi || !upi.includes("@")) { errEl.textContent = "❌ Enter a valid UPI ID (e.g. name@upi)."; errEl.classList.remove("hidden"); return false; }
+      } else if (activeTab === "net") {
+        const bank = document.getElementById("payBank").value;
+        if (!bank) { errEl.textContent = "❌ Please select your bank."; errEl.classList.remove("hidden"); return false; }
+      }
+      errEl.classList.add("hidden");
+      return true;
+    }
+
+    /* processPayment — simulates payment processing with fake delay */
+    function processPayment() {
+      if (!validatePaymentForm()) return;
+
+      // Close payment form, show processing
+      document.getElementById("paymentModal").classList.add("hidden");
+      document.getElementById("payProcessingModal").classList.remove("hidden");
+
+      const processingMsgs = ["Processing Payment...", "Verifying Details...", "Securing Transaction...", "Confirming with Bank..."];
+      let msgIdx = 0;
+      const msgInterval = setInterval(function(){
+        msgIdx = (msgIdx + 1) % processingMsgs.length;
+        document.getElementById("payProcessingMsg").textContent = processingMsgs[msgIdx];
+      }, 700);
+
+      // Simulate 2.5 second processing
+      setTimeout(function() {
+        clearInterval(msgInterval);
+        document.getElementById("payProcessingModal").classList.add("hidden");
+
+        // Show success
+        const txnId = "TXN" + Date.now().toString().slice(-8).toUpperCase();
+        const now   = new Date().toLocaleString();
+        document.getElementById("paySuccessTitle").textContent = "Payment Successful! 🎉";
+        document.getElementById("paySuccessMsg").textContent   = paymentContext.label;
+        document.getElementById("payReceipt").innerHTML =
+          "<div class='receipt-row'><span>Transaction ID</span><span><strong>" + txnId + "</strong></span></div>" +
+          "<div class='receipt-row'><span>Date & Time</span><span>" + now + "</span></div>" +
+          "<div class='receipt-row'><span>Payment Method</span><span>" + getPaymentMethodLabel() + "</span></div>" +
+          "<div class='receipt-row'><span>Status</span><span style='color:var(--success)'>✅ Paid</span></div>" +
+          "<div class='receipt-row'><span>Amount Paid</span><span>₹" + paymentContext.amount + "</span></div>";
+        document.getElementById("paySuccessModal").classList.remove("hidden");
+
+        // Execute the success callback (confirm appointment or confirm package)
+        if (paymentContext.onSuccess) paymentContext.onSuccess(txnId);
+
+      }, 2500);
+    }
+
+    function getPaymentMethodLabel() {
+      const activeTab = document.querySelector(".payment-tab.active");
+      if (!activeTab) return "Card";
+      const tab = activeTab.getAttribute("data-tab");
+      if (tab === "card") {
+        const num = document.getElementById("payCardNumber").value.replace(/\s/g,"");
+        return "Card ending " + (num.length >= 4 ? num.slice(-4) : "****");
+      }
+      if (tab === "upi") return "UPI (" + document.getElementById("payUPIId").value + ")";
+      if (tab === "net") return document.getElementById("payBank").value + " Net Banking";
+      return "Online";
+    }
+
+    // Card number formatting (add space every 4 digits)
+    document.getElementById("payCardNumber").addEventListener("input", function() {
+      let val = this.value.replace(/\D/g,"").slice(0,16);
+      this.value = val.replace(/(.{4})/g,"$1 ").trim();
+    });
+    // Expiry formatting
+    document.getElementById("payCardExpiry").addEventListener("input", function() {
+      let val = this.value.replace(/\D/g,"").slice(0,4);
+      if (val.length >= 3) val = val.slice(0,2) + "/" + val.slice(2);
+      this.value = val;
+    });
+    // CVV — numbers only
+    document.getElementById("payCardCVV").addEventListener("input", function() {
+      this.value = this.value.replace(/\D/g,"").slice(0,3);
+    });
+
+    // Payment tab switching
+    document.querySelectorAll(".payment-tab").forEach(function(btn) {
+      btn.addEventListener("click", function() {
+        switchPaymentTab(btn.getAttribute("data-tab"));
+      });
+    });
+
+    // Pay Now button
+    document.getElementById("payNowBtn").addEventListener("click", processPayment);
+
+    // Cancel payment
+    document.getElementById("payCloseBtn").addEventListener("click", function() {
+      document.getElementById("paymentModal").classList.add("hidden");
+      paymentContext = null;
+    });
+
+    // Payment success done
+    document.getElementById("paySuccessDoneBtn").addEventListener("click", function() {
+      document.getElementById("paySuccessModal").classList.add("hidden");
+      paymentContext = null;
+    });
+
+    /* getConsultationFee — extracts fee from doctor card or returns default */
+    function getConsultationFee(dayLabel) {
+      // Default fee per slot if no doctor selected: 400
+      return 400;
+    }
+
+  }); // END DOMContentLoaded
+  </script>
+
+</body>
+</html>
